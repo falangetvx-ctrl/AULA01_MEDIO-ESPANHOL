@@ -1,0 +1,355 @@
+/* GUIA DE LEITURA:
+   seletor { propriedade: valor; } = escolha do elemento e aparência.
+   .classe seleciona elementos com class; #id seleciona um id específico.
+   :hover, :focus-visible e outros estados mudam o estilo conforme a interação.
+   var(--nome) usa uma variável de cor ou medida; @media adapta por tela/impressão.
+   px = pixels; rem = proporção da fonte raiz; % = proporção do espaço disponível.
+   Não altere nomes de classes sem atualizar também o HTML e o JavaScript.
+   Os comentários são explicações e não são executados pelo navegador. */
+
+/* Praça de mariachi, sprites e animações dos personagens. */
+
+:root:not(.contrast) {
+    --paper:#fff5df;  /* Cor de fundo geral da aula. */
+    --card:#fffdf6;  /* Cor de fundo dos cartões. */
+    --ink:#213341;  /* Cor principal do texto. */
+    --muted:#536575;  /* Cor dos textos secundários. */
+    --line:#d8c6ab;  /* Cor das linhas e divisórias. */
+    --purple:#263f78;  /* Cor de destaque dos componentes. */
+    --coral:#b94e29;  /* Cor de destaque coral/rosa. */
+    --green:#14675f;  /* Cor verde de destaque e acerto. */
+    --yellow:#f6be38;  /* Cor amarela de destaque. */
+    --shadow:0 15px 44px #2544691e  /* Sombra padrão dos cartões. */
+}
+
+:root:not(.contrast) body {
+    background:radial-gradient(ellipse at 95% 0,#9dc8df55,transparent 39%),radial-gradient(ellipse at 0 100%,#f6c0745e,transparent 45%),var(--paper)  /* Fundo (cor, imagem ou gradiente). */
+}
+
+:root:not(.contrast) .cover .copy {
+    background:linear-gradient(135deg,#fffdf5,#fce7c6);  /* Fundo (cor, imagem ou gradiente). */
+    border-left:7px solid #263f78  /* Borda esquerda. */
+}
+
+:root:not(.contrast) .cover h1 {
+    color:#263f78  /* Cor do texto. */
+}
+
+:root:not(.contrast) .cover h1 em {
+    color:#b94e29  /* Cor do texto. */
+}
+
+:root:not(.contrast) .navlist button.active {
+    background:#dbe8fc;  /* Fundo (cor, imagem ou gradiente). */
+    border-color:#b4ccf5;  /* Cor das bordas. */
+    color:#263f78  /* Cor do texto. */
+}
+
+:root:not(.contrast) .vowel {
+    background:#fce5b1  /* Fundo (cor, imagem ou gradiente). */
+}
+
+:root:not(.contrast) .vowel:nth-child(2n) {
+    background:#d4eced  /* Fundo (cor, imagem ou gradiente). */
+}
+
+/* Fundo da praça e posicionamento dos personagens. */
+.arcade-plaza {
+    position:relative;  /* Tipo de posicionamento na página. */
+    isolation:isolate;  /* Cria contexto independente de empilhamento. */
+    background:#84b9da url('../imagens/praca_mariachi.jpg') center center/cover no-repeat;  /* Fundo (cor, imagem ou gradiente). */
+    min-height:235px;  /* Altura mínima. */
+    overflow:hidden;  /* Comportamento do conteúdo que ultrapassa a caixa. */
+    border:2px solid #25456c;  /* Espessura, tipo e cor da borda. */
+    border-radius:18px;  /* Arredondamento dos cantos. */
+    box-shadow:inset 0 -35px 45px #243b5340  /* Sombra externa ou interna da caixa. */
+}
+
+.hero-plaza {
+    height:100%;  /* Altura. */
+    min-height:450px;  /* Altura mínima. */
+    border:0;  /* Espessura, tipo e cor da borda. */
+    border-radius:0;  /* Arredondamento dos cantos. */
+    box-shadow:none;  /* Sombra externa ou interna da caixa. */
+    background-position:center  /* Posição da imagem de fundo. */
+}
+
+.arcade-plaza:before {
+    content:'';  /* Conteúdo de um pseudoelemento decorativo. */
+    position:absolute;  /* Tipo de posicionamento na página. */
+    inset:auto 0 0;  /* Distâncias em relação às quatro bordas. */
+    height:30%;  /* Altura. */
+    background:linear-gradient(0deg,#21334550,transparent);  /* Fundo (cor, imagem ou gradiente). */
+    pointer-events:none  /* Permite ou impede interação com o ponteiro. */
+}
+
+.plaza-label {
+    position:absolute;  /* Tipo de posicionamento na página. */
+    z-index:2;  /* Ordem das camadas sobrepostas. */
+    top:10px;  /* Distância em relação ao topo. */
+    left:10px;  /* Distância em relação à esquerda. */
+    background:#153452e5;  /* Fundo (cor, imagem ou gradiente). */
+    color:#fff;  /* Cor do texto. */
+    border:1px solid #edc16e;  /* Espessura, tipo e cor da borda. */
+    border-radius:9px;  /* Arredondamento dos cantos. */
+    padding:6px 11px;  /* Espaçamento interno. */
+    font-size:.82rem;  /* Tamanho das letras. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+.plaza-label span {
+    color:#ffcf70  /* Cor do texto. */
+}
+
+.actor-ground {
+    position:absolute;  /* Tipo de posicionamento na página. */
+    inset:0 4% 13px;  /* Distâncias em relação às quatro bordas. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    align-items:flex-end;  /* Alinha os elementos filhos no eixo transversal. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    gap:2%  /* Espaçamento entre elementos filhos. */
+}
+
+/* Botões dos personagens e seus sprites. */
+button.actor {
+    position:relative;  /* Tipo de posicionamento na página. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-direction:column;  /* Direção de distribuição dos itens. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    justify-content:flex-end;  /* Distribui os itens no eixo principal. */
+    min-width:0;  /* Largura mínima. */
+    width:47%;  /* Largura. */
+    max-width:295px;  /* Largura máxima. */
+    height:94%;  /* Altura. */
+    padding:0;  /* Espaçamento interno. */
+    border:0;  /* Espessura, tipo e cor da borda. */
+    background:transparent;  /* Fundo (cor, imagem ou gradiente). */
+    box-shadow:none;  /* Sombra externa ou interna da caixa. */
+    cursor:pointer;  /* Aparência do cursor do mouse. */
+    touch-action:manipulation;  /* Comportamento dos gestos em telas de toque. */
+    transform-origin:50% 95%  /* Ponto de referência para a transformação. */
+}
+
+button.actor.prof {
+    justify-content:flex-end  /* Distribui os itens no eixo principal. */
+}
+
+button.actor.meg {
+    max-width:230px;  /* Largura máxima. */
+    height:78%  /* Altura. */
+}
+
+button.actor img {
+    display:block!important;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    width:100%!important;  /* Largura. */
+    height:calc(100% - 27px)!important;  /* Altura. */
+    min-height:0!important;  /* Altura mínima. */
+    max-height:none!important;  /* Altura máxima. */
+    aspect-ratio:auto;  /* Proporção entre largura e altura. */
+    object-fit:contain!important;  /* Como a imagem preenche sua caixa sem deformar. */
+    object-position:center bottom!important;  /* Ponto de alinhamento da imagem. */
+    border:0!important;  /* Espessura, tipo e cor da borda. */
+    border-radius:0!important;  /* Arredondamento dos cantos. */
+    filter:drop-shadow(0 7px 2px #23304355);  /* Efeito visual aplicado ao elemento. */
+    pointer-events:none  /* Permite ou impede interação com o ponteiro. */
+}
+
+button.actor span {
+    color:#fff;  /* Cor do texto. */
+    font-size:.75rem;  /* Tamanho das letras. */
+    font-weight:800;  /* Espessura das letras; 700 é negrito. */
+    background:#153452e8;  /* Fundo (cor, imagem ou gradiente). */
+    border:1px solid #fae6bd;  /* Espessura, tipo e cor da borda. */
+    border-radius:12px;  /* Arredondamento dos cantos. */
+    line-height:1.1;  /* Altura de cada linha de texto. */
+    padding:5px 10px  /* Espaçamento interno. */
+}
+
+button.actor:focus-visible {
+    outline:3px solid #fff;  /* Contorno de foco sem alterar o tamanho da caixa. */
+    outline-offset:3px  /* Distância do contorno até a borda. */
+}
+
+button.actor:hover img {
+    filter:drop-shadow(0 0 7px #ffc344) drop-shadow(0 7px 2px #23304355)  /* Efeito visual aplicado ao elemento. */
+}
+
+/* Animações de fala, comemoração, incentivo e dança. */
+.actor.talking {
+    animation:talkBob .42s ease-in-out infinite alternate  /* Nome, duração e repetição da animação CSS. */
+}
+
+.actor.celebrate {
+    animation:successJump .65s ease-out 2  /* Nome, duração e repetição da animação CSS. */
+}
+
+.actor.encourage {
+    animation:kindNod .55s ease-in-out 2  /* Nome, duração e repetição da animação CSS. */
+}
+
+.actor.dancing {
+    animation:dance 0.65s ease-in-out 2  /* Nome, duração e repetição da animação CSS. */
+}
+
+.actor.meg.dancing {
+    animation-delay:.12s  /* Tempo de espera antes da animação. */
+}
+
+/* Quadros de uma animação: 0% é o início e 100% o final. */
+@keyframes talkBob {
+    from {
+        transform:translateY(0) rotate(-1deg)  /* Rotação, escala ou deslocamento visual. */
+    }
+    to {
+        transform:translateY(-4px) rotate(1deg)  /* Rotação, escala ou deslocamento visual. */
+    }
+}
+
+/* Quadros de uma animação: 0% é o início e 100% o final. */
+@keyframes successJump {
+    0%,100% {
+        transform:translateY(0) scale(1)  /* Rotação, escala ou deslocamento visual. */
+    }
+    45% {
+        transform:translateY(-18px) scale(1.03)  /* Rotação, escala ou deslocamento visual. */
+    }
+}
+
+/* Quadros de uma animação: 0% é o início e 100% o final. */
+@keyframes kindNod {
+    0%,100% {
+        transform:rotate(0)  /* Rotação, escala ou deslocamento visual. */
+    }
+    50% {
+        transform:rotate(-3deg)  /* Rotação, escala ou deslocamento visual. */
+    }
+}
+
+/* Quadros de uma animação: 0% é o início e 100% o final. */
+@keyframes dance {
+    0%,100% {
+        transform:translateX(0) rotate(0)  /* Rotação, escala ou deslocamento visual. */
+    }
+    25% {
+        transform:translateX(9px) translateY(-11px) rotate(4deg)  /* Rotação, escala ou deslocamento visual. */
+    }
+    75% {
+        transform:translateX(-9px) translateY(-8px) rotate(-4deg)  /* Rotação, escala ou deslocamento visual. */
+    }
+}
+
+/* Área dos diálogos e guias dos exercícios. */
+.duo-dialog {
+    display:block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    min-width:0  /* Largura mínima. */
+}
+
+.dialog-grid {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:1fr 1fr;  /* Quantidade e largura das colunas. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    margin-top:10px  /* Espaçamento externo superior. */
+}
+
+.dialog-controls {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-wrap:wrap;  /* Permite ou impede quebrar itens em outras linhas. */
+    gap:9px;  /* Espaçamento entre elementos filhos. */
+    margin:12px 0  /* Espaçamento externo. */
+}
+
+.game-guide .arcade-plaza {
+    min-height:210px  /* Altura mínima. */
+}
+
+.game-guide .speech-card {
+    max-width:none  /* Largura máxima. */
+}
+
+.speech-card.prof {
+    border-top-color:#263f78  /* Cor da borda superior. */
+}
+
+.speech-card.meg {
+    border-top-color:#b94e29  /* Cor da borda superior. */
+}
+
+.vowel.vowel-lit {
+    outline:3px solid #e48c16;  /* Contorno de foco sem alterar o tamanho da caixa. */
+    transform:translateY(-3px);  /* Rotação, escala ou deslocamento visual. */
+    box-shadow:0 4px 0 #e48c16  /* Sombra externa ou interna da caixa. */
+}
+
+.simple .cover {
+    grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+}
+
+.simple .arcade-plaza {
+    display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+}
+
+.simple .dialog-grid {
+    grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+}
+
+.simple .actor {
+    display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+}
+
+.lessMotion .actor,.lessMotion .vowel {
+    animation:none!important;  /* Nome, duração e repetição da animação CSS. */
+    transition:none!important;  /* Suaviza a passagem entre estados de estilo. */
+    transform:none!important  /* Rotação, escala ou deslocamento visual. */
+}
+
+/* Respeita a preferência do sistema por menos animação. */
+@media(prefers-reduced-motion:reduce) {
+    .actor,.vowel {
+        animation:none!important;  /* Nome, duração e repetição da animação CSS. */
+        transition:none!important;  /* Suaviza a passagem entre estados de estilo. */
+        transform:none!important  /* Rotação, escala ou deslocamento visual. */
+    }
+}
+
+/* Regras para telas até a largura indicada. */
+@media(max-width:900px) {
+    .hero-plaza {
+        min-height:320px  /* Altura mínima. */
+    }
+    .dialog-grid {
+        grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+    }
+}
+
+/* Regras para telas até a largura indicada. */
+@media(max-width:560px) {
+    .hero-plaza {
+        min-height:265px  /* Altura mínima. */
+    }
+    .arcade-plaza {
+        min-height:220px  /* Altura mínima. */
+    }
+    .hero-plaza .actor-ground {
+        inset:0 1% 10px  /* Distâncias em relação às quatro bordas. */
+    }
+    .actor-ground {
+        gap:0  /* Espaçamento entre elementos filhos. */
+    }
+    .dialog-controls button {
+        flex:1  /* Comportamento do elemento no contêiner flexível. */
+    }
+    .plaza-label {
+        font-size:.7rem;  /* Tamanho das letras. */
+        padding:5px 8px  /* Espaçamento interno. */
+    }
+    .game-guide .arcade-plaza {
+        min-height:195px  /* Altura mínima. */
+    }
+}
+
+/* Apenas na impressão ou ao salvar PDF. */
+@media print {
+    .arcade-plaza,.dialog-controls {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+}

@@ -1,0 +1,203 @@
+/* ==========================================================
+   NOVO SLIDE 01 — GLOBO ORIGINAL DO GUIA DO MOCHILEIRO
+   Os estilos existentes da Aula 01 não são modificados.
+   ========================================================== */
+
+/* Distribui o globo e seus controles lado a lado. */
+.as-globo-slide {
+    gap: 14px;
+}
+.as-globo-slide .as-globo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    align-items: center;
+    gap: 24px;
+}
+.as-globo-slide .as-globo-painel {
+    min-width: 0;
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+.as-globo-slide .as-globo-painel label {
+    font-weight: 700;
+    font-size: .83rem;
+}
+.as-globo-slide .as-globo-painel select {
+    width: 100%;
+    min-height: 44px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px;
+    font: inherit;
+}
+.as-globo-slide .as-globo-destino {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.as-globo-slide .as-globo-destino img {
+    width: 60px;
+    height: 40px;
+    object-fit: contain;
+}
+.as-globo-slide .as-globo-destino h3 {
+    margin: 0;
+}
+.as-globo-slide .as-globo-painel p {
+    font-size: .9rem;
+}
+.as-globo-slide .as-globo-painel .primary {
+    width: 100%;
+}
+
+/* Regras visuais do globo preservadas do Guia. */
+.as-globo-slide .globe-stage {
+    position:relative;
+    display:grid;
+    place-items:center;
+    padding:3px;
+    background:radial-gradient(ellipse,#d6cda7 0,transparent 68%);
+    min-width:0;
+}
+
+.as-globo-slide .globe-stage:before {
+    content:"";
+    position:absolute;
+    left:16%;
+    right:16%;
+    bottom:8px;
+    height:16px;
+    background:#4c38234a;
+    filter:blur(12px);
+    border-radius:50%;
+    pointer-events:none;
+}
+
+.as-globo-slide .globe-stage svg {
+    width:100%;
+    max-width:520px;
+    aspect-ratio:1;
+    display:block;
+    filter:drop-shadow(0 8px 12px #40351d44);
+    position:relative;
+    touch-action:none;
+    cursor:grab;
+    user-select:none;
+    -webkit-user-select:none;
+}
+
+.as-globo-slide .globe-stage svg.grabbing {
+    cursor:grabbing;
+}
+
+.as-globo-slide .globe-stage svg.grabbing .globe-country {
+    cursor:grabbing;
+}
+
+.as-globo-slide .globe-rim {
+    fill:#bd9860;
+    stroke:#7b582a;
+    stroke-width:1.8;
+}
+
+.as-globo-slide .globe-edge {
+    stroke:#e7cb89;
+    stroke-width:2;
+}
+
+.as-globo-slide .globe-graticule {
+    stroke:#cbe4cc38;
+    stroke-width:.55;
+    pointer-events:none;
+}
+
+.as-globo-slide .globe-land {
+    fill:#c8ba94;
+    stroke:#8d8769;
+    stroke-width:.52;
+    fill-rule:evenodd;
+}
+
+.as-globo-slide .globe-country {
+    stroke:#283d2f;
+    stroke-width:.75;
+    paint-order:normal;
+    vector-effect:non-scaling-stroke;
+    outline:none;
+    cursor:pointer;
+}
+
+.as-globo-slide .globe-country.selected {
+    stroke:#f5d790;
+    stroke-width:1.7;
+    filter:drop-shadow(0 0 2px #ffe4a3);
+}
+
+.as-globo-slide .globe-country.conquered {
+    stroke:#ffdc72;
+    stroke-width:2.4;
+    filter:drop-shadow(0 0 4px #ffce4c);
+}
+
+.as-globo-slide .globe-pin {
+    fill:#fff9df;
+    stroke:#bd852c;
+    stroke-width:2;
+}
+
+.as-globo-slide .globe-stage text {
+    font-size:13px;
+    font-weight:700;
+    fill:#fff6d5;
+    stroke:#133d31;
+    stroke-width:3;
+    paint-order:stroke fill;
+    font-family:DM,Arial,sans-serif;
+}
+
+.as-globo-slide .globe-controls {
+    display:grid;
+    grid-template-columns:1fr 1fr 2fr 1fr 1fr;
+    gap:5px;
+}
+
+.as-globo-slide .globe-controls button {
+    padding:8px 4px;
+    font-size:.78rem;
+}
+
+.as-globo-slide .globe-note {
+    font-size:.72rem!important;
+    line-height:1.4!important;
+    text-align:center;
+}
+
+.as-globo-slide .globe-note a {
+    color:#31543c;
+}
+
+/* O layout se adapta a celulares e telas estreitas. */
+@media (max-width: 750px) {
+    .as-globo-slide .as-globo-layout {
+        grid-template-columns: 1fr;
+    }
+    .as-globo-slide .globe-stage svg {
+        max-width: 440px;
+    }
+}
+.as-globo-slide .globe-country:focus-visible {
+    stroke: #fff;
+    stroke-width: 2;
+}
+.as-globo-slide .globe-controls button {
+    min-height: 44px;
+}
+html.contrast .as-globo-slide .globe-note a {
+    color: inherit;
+}

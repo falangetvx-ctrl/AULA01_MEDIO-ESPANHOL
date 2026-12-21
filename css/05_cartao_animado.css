@@ -1,0 +1,84 @@
+/* GUIA DE LEITURA:
+   seletor { propriedade: valor; } = escolha do elemento e aparência.
+   .classe seleciona elementos com class; #id seleciona um id específico.
+   :hover, :focus-visible e outros estados mudam o estilo conforme a interação.
+   var(--nome) usa uma variável de cor ou medida; @media adapta por tela/impressão.
+   px = pixels; rem = proporção da fonte raiz; % = proporção do espaço disponível.
+   Não altere nomes de classes sem atualizar também o HTML e o JavaScript.
+   Os comentários são explicações e não são executados pelo navegador. */
+
+/* Cartão animado, Canvas e regras de impressão. */
+
+#certificate #giftVisual {
+    position:relative;  /* Tipo de posicionamento na página. */
+    width:100%  /* Largura. */
+}
+
+/* Área do cartão desenhada pelo Canvas. */
+#certificate #giftCanvas {
+    width:100%;  /* Largura. */
+    height:auto;  /* Altura. */
+    display:block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    border-radius:12px;  /* Arredondamento dos cantos. */
+    box-shadow:0 14px 35px #2c4c3540;  /* Sombra externa ou interna da caixa. */
+    background:#fff6df;  /* Fundo (cor, imagem ou gradiente). */
+    aspect-ratio:16/9  /* Proporção entre largura e altura. */
+}
+
+#certificate .canvas-ready .gift-fallback {
+    position:absolute!important;  /* Tipo de posicionamento na página. */
+    width:1px!important;  /* Largura. */
+    height:1px!important;  /* Altura. */
+    overflow:hidden!important;  /* Comportamento do conteúdo que ultrapassa a caixa. */
+    padding:0!important;  /* Espaçamento interno. */
+    margin:-1px!important;  /* Espaçamento externo. */
+    clip-path:inset(50%)!important;  /* Recorta a parte visível do elemento. */
+    border:0!important;  /* Espessura, tipo e cor da borda. */
+    white-space:nowrap!important  /* Tratamento de espaços e quebras no texto. */
+}
+
+#certificate .gift-power {
+    padding:10px 14px;  /* Espaçamento interno. */
+    border-radius:9px;  /* Arredondamento dos cantos. */
+    border:1px solid #b69250;  /* Espessura, tipo e cor da borda. */
+    background:#075d49;  /* Fundo (cor, imagem ou gradiente). */
+    color:#fff9e5;  /* Cor do texto. */
+    margin-top:13px  /* Espaçamento externo superior. */
+}
+
+#certificate .gift-power p {
+    color:inherit;  /* Cor do texto. */
+    margin:5px 0 0;  /* Espaçamento externo. */
+    font-size:.82rem  /* Tamanho das letras. */
+}
+
+#certificate #exportStatus {
+    flex-basis:100%;  /* Tamanho inicial do item flexível. */
+    margin:0;  /* Espaçamento externo. */
+    font-size:.85rem;  /* Tamanho das letras. */
+    color:var(--muted)  /* Cor do texto. */
+}
+
+/* Regras de impressão do cartão estático. */
+/* Apenas na impressão ou ao salvar PDF. */
+@media print {
+    #certificate #giftCanvas:not([hidden]) {
+        display:block!important;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+        width:100%!important;  /* Largura. */
+        height:auto!important;  /* Altura. */
+        border-radius:0;  /* Arredondamento dos cantos. */
+        box-shadow:none!important;  /* Sombra externa ou interna da caixa. */
+        print-color-adjust:exact;  /* Solicita manter as cores na impressão. */
+        -webkit-print-color-adjust:exact  /* Ajuste de fidelidade de cor na impressão WebKit. */
+    }
+    #certificate .canvas-ready .gift-fallback {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+    #certificate .gift-power {
+        background:#075d49!important;  /* Fundo (cor, imagem ou gradiente). */
+        color:#fff9e5!important  /* Cor do texto. */
+    }
+    #certificate .gift-power * {
+        color:#fff9e5!important  /* Cor do texto. */
+    }
+}

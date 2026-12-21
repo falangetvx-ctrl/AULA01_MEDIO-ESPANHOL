@@ -1,0 +1,214 @@
+/* ==============================================================
+   ATIVIDADE 2 — visual exclusivamente dentro de #asEscuta
+   Azul = colunas e silabário; vermelho = linhas; verde = confirmação.
+   Não altera as regras dos slides ou dos demais jogos.
+   ============================================================== */
+
+/* O quadro de escuta substitui o guia visual grande apenas neste jogo. */
+#activity.as-escuta-ativa #gameGuide { display: none; }
+#asEscuta {
+    --escuta-azul: #102f58;
+    --escuta-coluna: #154b91;
+    --escuta-linha: #a71728;
+    --escuta-verde: #176a36;
+    --escuta-fundo: #fdfbf4;
+    --escuta-borda: #c5c0b4;
+    color: #162943;
+    container-type: inline-size;
+}
+#asEscuta .as-escuta-cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+    gap: 12px;
+    align-items: stretch;
+    margin: 0 0 12px;
+}
+#asEscuta .as-escuta-cabecalho h2 {
+    font: 700 clamp(1.25rem,2.6vw,1.9rem) DM,Arial,sans-serif;
+    background: var(--escuta-azul);
+    color: white;
+    padding: 12px;
+    border-radius: 14px;
+    margin: 0;
+    text-align: center;
+    display: grid;
+    place-items: center;
+}
+#asEscuta .as-escuta-progresso {
+    display: grid;
+    gap: 5px;
+    text-align: center;
+    background: var(--escuta-fundo);
+    padding: 8px 12px;
+    border: 1px solid var(--escuta-borda);
+    border-radius: 14px;
+}
+#asEscuta progress {
+    width: 100%;
+    height: 15px;
+    accent-color: var(--escuta-verde);
+}
+#asEscuta .as-escuta-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 12px;
+    align-items: start;
+}
+#asEscuta .as-escuta-painel {
+    min-width: 0;
+    border: 1px solid var(--escuta-borda);
+    background: var(--escuta-fundo);
+    border-radius: 16px;
+    padding: clamp(9px,1.4vw,16px);
+}
+#asEscuta .as-escuta-grid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+#asEscuta .as-escuta-grid thead td { width: 12%; }
+#asEscuta .as-escuta-grid th {
+    color: white;
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(1rem,2vw,1.6rem);
+    padding: 4px 0;
+}
+#asEscuta .as-escuta-grid thead th {
+    background: var(--escuta-coluna);
+    border-right: 1px solid #fff8;
+}
+#asEscuta .as-escuta-grid thead th:nth-child(2) { border-top-left-radius: 10px; }
+#asEscuta .as-escuta-grid thead th:last-child { border-top-right-radius: 10px; }
+#asEscuta .as-escuta-grid tbody th {
+    background: var(--escuta-linha);
+    border-bottom: 1px solid #fff8;
+}
+#asEscuta .as-escuta-grid td[data-as-img] {
+    background: #fff1d3;
+    border: 1px solid #b9ad98;
+    padding: 0;
+}
+#asEscuta .as-escuta-grid td.as-correta { outline: 3px solid #197b3a; outline-offset: -3px; }
+#asEscuta .as-escuta-grid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    display: block;
+    image-rendering: pixelated;
+}
+#asEscuta .as-escuta-controles { display: grid; gap: 8px; }
+#asEscuta button { min-height: 44px; padding: 7px 9px; border-radius: 9px; font-weight: 700; }
+#asEscuta .as-escuta-ouvir {
+    width: 100%;
+    background: var(--escuta-azul);
+    border-color: var(--escuta-azul);
+    color: white;
+    font-size: clamp(.95rem,1.5vw,1.15rem);
+}
+#asEscuta .as-escuta-textual {
+    color: #183c66;
+    background: transparent;
+    border: 0;
+    font-size: .8rem;
+    min-height: 32px;
+    padding: 4px;
+    text-decoration: underline;
+}
+#asEscuta .as-escuta-cartela .as-escuta-textual { display: block; margin: 6px auto 0; }
+#asEscuta #asEscutaTranscricao {
+    text-align: center;
+    margin: 0;
+    padding: 5px;
+    background: #e7eef5;
+    border-radius: 8px;
+}
+#asEscuta h3 { text-align: center; margin: 0; font: 700 1.05rem DM,Arial,sans-serif; }
+#asEscuta .as-escuta-resposta {
+    display: grid;
+    grid-template-columns: repeat(var(--casas),minmax(0,1fr));
+    gap: 5px;
+}
+#asEscuta .as-escuta-resposta span {
+    min-width: 0;
+    min-height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #8d9aa9;
+    border-radius: 8px;
+    background: #fff;
+    font-size: clamp(1rem,1.7vw,1.5rem);
+    font-weight: 700;
+}
+#asEscuta .as-escuta-silabario { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+#asEscuta .as-escuta-silabario button {
+    background: var(--escuta-azul);
+    border: 1px solid var(--escuta-azul);
+    color: white;
+    font-size: 1.1rem;
+    padding: 6px 2px;
+}
+#asEscuta .as-escuta-silabario button.as-usada { background: #9ca7b4; border-color: #9ca7b4; opacity: 1; }
+#asEscuta .as-escuta-editar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#asEscuta .as-escuta-coordenadas {
+    display: grid;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--escuta-borda);
+}
+#asEscuta .as-escuta-eixo { display: grid; grid-template-columns: 68px repeat(4,minmax(0,1fr)); gap: 5px; align-items: center; }
+#asEscuta .as-escuta-eixo strong { color: white; text-align: center; padding: 6px 2px; border-radius: 6px; font-size: .8rem; text-transform: uppercase; }
+#asEscuta .as-escuta-linha strong { background: var(--escuta-linha); }
+#asEscuta .as-escuta-coluna strong { background: var(--escuta-coluna); }
+#asEscuta .as-escuta-eixo button {
+    min-width: 0;
+    padding: 4px 0;
+    background: #fff;
+    font-size: 1rem;
+}
+#asEscuta .as-escuta-linha button { border-color: var(--escuta-linha); }
+#asEscuta .as-escuta-coluna button { border-color: var(--escuta-coluna); }
+#asEscuta .as-escuta-linha button[aria-pressed="true"] { background: var(--escuta-linha); color: white; }
+#asEscuta .as-escuta-coluna button[aria-pressed="true"] { background: var(--escuta-coluna); color: white; }
+#asEscuta .as-escuta-confirmar {
+    background: var(--escuta-verde);
+    border-color: var(--escuta-verde);
+    color: white;
+    width: 100%;
+    min-height: 46px;
+    font-size: 1rem;
+}
+#asEscuta .as-escuta-feedback { margin: 0; min-height: 2.5em; font-size: .89rem; text-align: center; }
+#asEscuta .as-escuta-feedback.good { color: #125b30; font-weight: 700; }
+#asEscuta .as-escuta-feedback.bad { color: #9b1324; font-weight: 700; }
+#asEscuta .as-escuta-rodape {
+    background: var(--escuta-azul);
+    color: white;
+    padding: 9px;
+    font-weight: 700;
+    border-radius: 12px;
+    text-align: center;
+}
+#asEscuta.as-escuta-fim { padding: 16px; border: 1px solid var(--escuta-borda); border-radius: 12px; }
+html.contrast #asEscuta { --escuta-fundo: #111; --escuta-borda: #eee; color: white; }
+html.contrast #asEscuta .as-escuta-resposta span, html.contrast #asEscuta .as-escuta-eixo button { background: #111; color: white; }
+html.contrast #asEscuta .as-escuta-feedback.good { color: #8eea9e; }
+html.contrast #asEscuta .as-escuta-feedback.bad { color: #ffadb0; }
+html.contrast #asEscuta .as-escuta-textual { color: #fff; }
+html.contrast #asEscuta #asEscutaTranscricao { background: #222; }
+/* Em celular, a cartela vem acima do silabário; nada ultrapassa a tela. */
+@container (max-width: 670px) {
+    #asEscuta .as-escuta-layout { grid-template-columns: 1fr; }
+    #asEscuta .as-escuta-cabecalho { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+    #asEscuta .as-escuta-eixo { grid-template-columns: 56px repeat(4,minmax(0,1fr)); gap: 3px; }
+    #asEscuta .as-escuta-resposta span { font-size: .82rem; }
+}
+/* Na tela larga, linha e coluna ficam lado a lado, como no layout aprovado. */
+@container (min-width: 1020px) {
+    #asEscuta .as-escuta-coordenadas { grid-template-columns: 1fr 1fr; gap: 12px; }
+    #asEscuta .as-escuta-eixo { grid-template-columns: 57px repeat(4,minmax(0,1fr)); }
+}

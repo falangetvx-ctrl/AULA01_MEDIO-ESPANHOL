@@ -1,0 +1,1526 @@
+/* GUIA DE LEITURA:
+   seletor { propriedade: valor; } = escolha do elemento e aparência.
+   .classe seleciona elementos com class; #id seleciona um id específico.
+   :hover, :focus-visible e outros estados mudam o estilo conforme a interação.
+   var(--nome) usa uma variável de cor ou medida; @media adapta por tela/impressão.
+   px = pixels; rem = proporção da fonte raiz; % = proporção do espaço disponível.
+   Não altere nomes de classes sem atualizar também o HTML e o JavaScript.
+   Os comentários são explicações e não são executados pelo navegador. */
+
+/* Estilos gerais, acessibilidade, responsividade e tema México. */
+
+/* Fontes locais — originais da aula. */
+@font-face {
+    font-family:DM;  /* Família tipográfica e alternativas. */
+    src:url(../fontes/DM-Regular.ttf)  /* Caminho relativo para o arquivo da fonte. */
+}
+
+@font-face {
+    font-family:DM;  /* Família tipográfica e alternativas. */
+    src:url(../fontes/DM-Bold.ttf);  /* Caminho relativo para o arquivo da fonte. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+@font-face {
+    font-family:Playfair;  /* Família tipográfica e alternativas. */
+    src:url(../fontes/Playfair-Bold.ttf);  /* Caminho relativo para o arquivo da fonte. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+/* Variáveis principais de cor, tipografia e fundo. */
+:root {
+    --paper:#f7f0e3;  /* Cor de fundo geral da aula. */
+    --card:#fffaf1;  /* Cor de fundo dos cartões. */
+    --ink:#32283c;  /* Cor principal do texto. */
+    --muted:#665d6a;  /* Cor dos textos secundários. */
+    --line:#dcd1c0;  /* Cor das linhas e divisórias. */
+    --purple:#594079;  /* Cor de destaque dos componentes. */
+    --coral:#b5463d;  /* Cor de destaque coral/rosa. */
+    --green:#1f695b;  /* Cor verde de destaque e acerto. */
+    --yellow:#f5cd75;  /* Cor amarela de destaque. */
+    --shadow:0 16px 50px #5b3f3b15;  /* Sombra padrão dos cartões. */
+    font-family:DM,Arial,sans-serif;  /* Família tipográfica e alternativas. */
+    color:var(--ink);  /* Cor do texto. */
+    background:var(--paper);  /* Fundo (cor, imagem ou gradiente). */
+    font-size:16px  /* Tamanho das letras. */
+}
+
+* {
+    box-sizing:border-box  /* Inclui borda e preenchimento no cálculo do tamanho. */
+}
+
+body {
+    margin:0;  /* Espaçamento externo. */
+    background:radial-gradient(ellipse at 95% 0,#e5cddd65,transparent 40%),var(--paper);  /* Fundo (cor, imagem ou gradiente). */
+    min-height:100vh  /* Altura mínima. */
+}
+
+/* Estilos dos controles e estados de interação. */
+button,input,a {
+    font:inherit  /* Atalho que reúne tamanho, peso e família da fonte. */
+}
+
+button,a {
+    touch-action:manipulation  /* Comportamento dos gestos em telas de toque. */
+}
+
+button {
+    cursor:pointer;  /* Aparência do cursor do mouse. */
+    color:inherit  /* Cor do texto. */
+}
+
+button:disabled {
+    cursor:not-allowed;  /* Aparência do cursor do mouse. */
+    opacity:.48  /* Opacidade: 0 é transparente, 1 é opaco. */
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible {
+    outline:3px solid #ae5217;  /* Contorno de foco sem alterar o tamanho da caixa. */
+    outline-offset:3px  /* Distância do contorno até a borda. */
+}
+
+button {
+    min-height:44px;  /* Altura mínima. */
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    border-radius:12px;  /* Arredondamento dos cantos. */
+    background:var(--card);  /* Fundo (cor, imagem ou gradiente). */
+    padding:10px 15px;  /* Espaçamento interno. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+button:hover:not(:disabled) {
+    border-color:var(--purple)  /* Cor das bordas. */
+}
+
+button.primary {
+    background:var(--purple);  /* Fundo (cor, imagem ou gradiente). */
+    color:white;  /* Cor do texto. */
+    border-color:var(--purple)  /* Cor das bordas. */
+}
+
+button.secondary {
+    background:var(--green);  /* Fundo (cor, imagem ou gradiente). */
+    color:white;  /* Cor do texto. */
+    border-color:var(--green)  /* Cor das bordas. */
+}
+
+button.small {
+    font-size:.82rem;  /* Tamanho das letras. */
+    padding:8px 12px  /* Espaçamento interno. */
+}
+
+a {
+    color:var(--purple)  /* Cor do texto. */
+}
+
+[hidden] {
+    display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+}
+
+/* Cabeçalho, marca e barra de ferramentas. */
+header {
+    max-width:1330px;  /* Largura máxima. */
+    margin:auto;  /* Espaçamento externo. */
+    padding:22px 30px;  /* Espaçamento interno. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    justify-content:space-between;  /* Distribui os itens no eixo principal. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    gap:14px  /* Espaçamento entre elementos filhos. */
+}
+
+.brand {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    gap:12px;  /* Espaçamento entre elementos filhos. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    font-size:1.1rem  /* Tamanho das letras. */
+}
+
+.logo {
+    background:var(--purple);  /* Fundo (cor, imagem ou gradiente). */
+    color:#fff;  /* Cor do texto. */
+    border-radius:50%;  /* Arredondamento dos cantos. */
+    font-family:Playfair,Georgia,serif;  /* Família tipográfica e alternativas. */
+    font-size:1.6rem;  /* Tamanho das letras. */
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    place-items:center;  /* Alinhamento nos dois eixos da grade. */
+    width:48px;  /* Largura. */
+    height:48px;  /* Altura. */
+    transform:rotate(-7deg)  /* Rotação, escala ou deslocamento visual. */
+}
+
+.brand small {
+    display:block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    font-weight:400;  /* Espessura das letras; 700 é negrito. */
+    color:var(--muted);  /* Cor do texto. */
+    font-size:.73rem;  /* Tamanho das letras. */
+    letter-spacing:.1em;  /* Espaço entre caracteres. */
+    text-transform:uppercase  /* Transforma maiúsculas e minúsculas. */
+}
+
+.toolbar {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-wrap:wrap;  /* Permite ou impede quebrar itens em outras linhas. */
+    gap:8px;  /* Espaçamento entre elementos filhos. */
+    justify-content:flex-end  /* Distribui os itens no eixo principal. */
+}
+
+/* Estrutura geral: barra lateral e área de conteúdo. */
+.shell {
+    max-width:1330px;  /* Largura máxima. */
+    margin:auto;  /* Espaçamento externo. */
+    padding:0 30px 25px;  /* Espaçamento interno. */
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:225px minmax(0,1fr);  /* Quantidade e largura das colunas. */
+    gap:24px  /* Espaçamento entre elementos filhos. */
+}
+
+aside {
+    align-self:start;  /* Alinhamento individual deste elemento. */
+    position:sticky;  /* Tipo de posicionamento na página. */
+    top:10px;  /* Distância em relação ao topo. */
+    padding:20px 14px;  /* Espaçamento interno. */
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    border-radius:20px;  /* Arredondamento dos cantos. */
+    background:var(--card)  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.eyebrow {
+    font-size:.75rem;  /* Tamanho das letras. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    letter-spacing:.12em;  /* Espaço entre caracteres. */
+    text-transform:uppercase;  /* Transforma maiúsculas e minúsculas. */
+    color:var(--coral)  /* Cor do texto. */
+}
+
+aside h2 {
+    font-size:1rem;  /* Tamanho das letras. */
+    margin:12px 6px 5px  /* Espaçamento externo. */
+}
+
+aside p {
+    font-size:.82rem;  /* Tamanho das letras. */
+    margin:8px 6px;  /* Espaçamento externo. */
+    color:var(--muted)  /* Cor do texto. */
+}
+
+.navlist {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:5px;  /* Espaçamento entre elementos filhos. */
+    margin:12px 0  /* Espaçamento externo. */
+}
+
+.navlist button {
+    font-size:.85rem;  /* Tamanho das letras. */
+    text-align:left;  /* Alinhamento do texto. */
+    border-color:transparent;  /* Cor das bordas. */
+    padding:8px 10px;  /* Espaçamento interno. */
+    font-weight:400;  /* Espessura das letras; 700 é negrito. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:9px;  /* Espaçamento entre elementos filhos. */
+    align-items:center  /* Alinha os elementos filhos no eixo transversal. */
+}
+
+.navlist button.active {
+    background:#e8ddf3;  /* Fundo (cor, imagem ou gradiente). */
+    border-color:#d6c5e9;  /* Cor das bordas. */
+    color:#322047;  /* Cor do texto. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+.navlist .num {
+    color:var(--muted);  /* Cor do texto. */
+    font-size:.72rem;  /* Tamanho das letras. */
+    font-variant-numeric:tabular-nums  /* Estilo especial dos números. */
+}
+
+.progress {
+    height:7px;  /* Altura. */
+    background:#e5d9c7;  /* Fundo (cor, imagem ou gradiente). */
+    border-radius:7px;  /* Arredondamento dos cantos. */
+    overflow:hidden;  /* Comportamento do conteúdo que ultrapassa a caixa. */
+    margin:12px 6px  /* Espaçamento externo. */
+}
+
+.progress i {
+    height:100%;  /* Altura. */
+    display:block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    background:var(--green);  /* Fundo (cor, imagem ou gradiente). */
+    transition:width .2s  /* Suaviza a passagem entre estados de estilo. */
+}
+
+.tabbar {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:8px;  /* Espaçamento entre elementos filhos. */
+    flex-wrap:wrap;  /* Permite ou impede quebrar itens em outras linhas. */
+    margin-bottom:14px  /* Espaçamento externo inferior. */
+}
+
+.tabbar button {
+    flex:1;  /* Comportamento do elemento no contêiner flexível. */
+    text-align:center  /* Alinhamento do texto. */
+}
+
+.tabbar .active {
+    background:var(--purple);  /* Fundo (cor, imagem ou gradiente). */
+    color:white;  /* Cor do texto. */
+    border-color:var(--purple)  /* Cor das bordas. */
+}
+
+/* Quadro dos slides e capa inicial. */
+.stage {
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    background:var(--card);  /* Fundo (cor, imagem ou gradiente). */
+    box-shadow:var(--shadow);  /* Sombra externa ou interna da caixa. */
+    border-radius:23px;  /* Arredondamento dos cantos. */
+    min-height:500px;  /* Altura mínima. */
+    overflow:hidden;  /* Comportamento do conteúdo que ultrapassa a caixa. */
+    position:relative  /* Tipo de posicionamento na página. */
+}
+
+.slide {
+    padding:clamp(20px,4vw,48px);  /* Espaçamento interno. */
+    min-height:500px;  /* Altura mínima. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-direction:column;  /* Direção de distribuição dos itens. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    gap:18px  /* Espaçamento entre elementos filhos. */
+}
+
+.slide h1,.slide h2,.activity h1 {
+    font-family:Playfair,Georgia,serif;  /* Família tipográfica e alternativas. */
+    line-height:1.09;  /* Altura de cada linha de texto. */
+    margin:0;  /* Espaçamento externo. */
+    font-size:clamp(2rem,4.3vw,3.8rem);  /* Tamanho das letras. */
+    letter-spacing:-.035em  /* Espaço entre caracteres. */
+}
+
+.slide h2 {
+    font-size:clamp(1.85rem,3.2vw,3rem)  /* Tamanho das letras. */
+}
+
+.slide p {
+    font-size:1.07rem;  /* Tamanho das letras. */
+    line-height:1.6;  /* Altura de cada linha de texto. */
+    margin:0;  /* Espaçamento externo. */
+    color:var(--muted);  /* Cor do texto. */
+    max-width:65ch  /* Largura máxima. */
+}
+
+.cover {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:1.05fr 1fr;  /* Quantidade e largura das colunas. */
+    padding:0;  /* Espaçamento interno. */
+    gap:0;  /* Espaçamento entre elementos filhos. */
+    min-height:520px  /* Altura mínima. */
+}
+
+.cover .copy {
+    padding:clamp(24px,4vw,54px);  /* Espaçamento interno. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-direction:column;  /* Direção de distribuição dos itens. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    gap:20px  /* Espaçamento entre elementos filhos. */
+}
+
+.cover h1 {
+    font-size:clamp(3rem,5.1vw,5.2rem);  /* Tamanho das letras. */
+    color:var(--purple)  /* Cor do texto. */
+}
+
+.cover h1 em {
+    color:var(--coral);  /* Cor do texto. */
+    font-style:normal  /* Estilo da fonte, como itálico. */
+}
+
+.cover img {
+    width:100%;  /* Largura. */
+    height:100%;  /* Altura. */
+    object-fit:cover;  /* Como a imagem preenche sua caixa sem deformar. */
+    min-height:350px  /* Altura mínima. */
+}
+
+.coverart {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    place-items:center;  /* Alinhamento nos dois eixos da grade. */
+    background:radial-gradient(circle at 70% 20%,#f9d78c 0 20%,transparent 21%),linear-gradient(135deg,#e7bbad,#939d84);  /* Fundo (cor, imagem ou gradiente). */
+    min-height:350px  /* Altura mínima. */
+}
+
+.coverart strong {
+    font:700 150px Playfair,Georgia;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    color:#594079;  /* Cor do texto. */
+    transform:rotate(-8deg);  /* Rotação, escala ou deslocamento visual. */
+    text-shadow:5px 7px #fff2d5  /* Sombra do texto. */
+}
+
+.stamp {
+    display:inline-block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    font-size:.76rem;  /* Tamanho das letras. */
+    letter-spacing:.1em;  /* Espaço entre caracteres. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    color:var(--green);  /* Cor do texto. */
+    text-transform:uppercase  /* Transforma maiúsculas e minúsculas. */
+}
+
+.slide .tip {
+    margin-top:6px;  /* Espaçamento externo superior. */
+    padding:14px 18px;  /* Espaçamento interno. */
+    background:#eee4ce;  /* Fundo (cor, imagem ou gradiente). */
+    border-left:4px solid #b48336;  /* Borda esquerda. */
+    border-radius:3px 12px 12px 3px;  /* Arredondamento dos cantos. */
+    color:#4c3c23;  /* Cor do texto. */
+    font-size:.95rem  /* Tamanho das letras. */
+}
+
+/* Alfabeto interativo e quadro de detalhe. */
+.lettergrid {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:repeat(7,minmax(0,1fr));  /* Quantidade e largura das colunas. */
+    gap:8px  /* Espaçamento entre elementos filhos. */
+}
+
+.letter {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:3px;  /* Espaçamento entre elementos filhos. */
+    text-align:center;  /* Alinhamento do texto. */
+    min-height:78px;  /* Altura mínima. */
+    padding:7px 3px;  /* Espaçamento interno. */
+    border-radius:12px  /* Arredondamento dos cantos. */
+}
+
+.letter b {
+    font:700 1.7rem Playfair,Georgia;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    color:var(--purple)  /* Cor do texto. */
+}
+
+.letter span {
+    font-size:.8rem  /* Tamanho das letras. */
+}
+
+.letter:nth-child(3n+1) {
+    background:#f7dfd2  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.letter:nth-child(3n+2) {
+    background:#e4eddb  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.letter:nth-child(3n) {
+    background:#f4e7bd  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.letter.special {
+    border:2px solid var(--coral)  /* Espessura, tipo e cor da borda. */
+}
+
+.detail {
+    border:1px dashed var(--line);  /* Espessura, tipo e cor da borda. */
+    padding:12px 15px;  /* Espaçamento interno. */
+    border-radius:12px;  /* Arredondamento dos cantos. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    gap:12px;  /* Espaçamento entre elementos filhos. */
+    flex-wrap:wrap  /* Permite ou impede quebrar itens em outras linhas. */
+}
+
+.detail strong {
+    font-size:1.3rem  /* Tamanho das letras. */
+}
+
+/* Quadro das vogais, duplas e exemplos. */
+.vowels {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:repeat(5,1fr);  /* Quantidade e largura das colunas. */
+    gap:10px  /* Espaçamento entre elementos filhos. */
+}
+
+.vowel {
+    border:0;  /* Espessura, tipo e cor da borda. */
+    border-radius:18px;  /* Arredondamento dos cantos. */
+    padding:18px 5px;  /* Espaçamento interno. */
+    background:#e8ddf3;  /* Fundo (cor, imagem ou gradiente). */
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:5px;  /* Espaçamento entre elementos filhos. */
+    place-items:center  /* Alinhamento nos dois eixos da grade. */
+}
+
+.vowel:nth-child(2n) {
+    background:#f4d9c6  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.vowel b {
+    font:700 clamp(2.1rem,4.8vw,4.5rem) Playfair,Georgia  /* Atalho que reúne tamanho, peso e família da fonte. */
+}
+
+.vowel span {
+    font-size:.88rem  /* Tamanho das letras. */
+}
+
+.pairs {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:repeat(2,minmax(0,1fr));  /* Quantidade e largura das colunas. */
+    gap:12px  /* Espaçamento entre elementos filhos. */
+}
+
+.tile {
+    border-radius:16px;  /* Arredondamento dos cantos. */
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    padding:20px;  /* Espaçamento interno. */
+    background:#f3e9d9  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.tile:nth-child(2n) {
+    background:#e5ebd9  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.tile h3 {
+    margin:0 0 8px;  /* Espaçamento externo. */
+    font:700 1.55rem Playfair,Georgia  /* Atalho que reúne tamanho, peso e família da fonte. */
+}
+
+.tile b {
+    color:var(--purple)  /* Cor do texto. */
+}
+
+.tile p {
+    font-size:.98rem  /* Tamanho das letras. */
+}
+
+.bigletter {
+    font:700 clamp(5rem,14vw,10rem) Playfair,Georgia;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    color:var(--coral);  /* Cor do texto. */
+    line-height:1;  /* Altura de cada linha de texto. */
+    text-align:center;  /* Alinhamento do texto. */
+    background:#f4dfcb;  /* Fundo (cor, imagem ou gradiente). */
+    border-radius:24px;  /* Arredondamento dos cantos. */
+    padding:25px  /* Espaçamento interno. */
+}
+
+.feature {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:1fr 1.35fr;  /* Quantidade e largura das colunas. */
+    gap:24px;  /* Espaçamento entre elementos filhos. */
+    align-items:center  /* Alinha os elementos filhos no eixo transversal. */
+}
+
+/* Navegação inferior e anotação de aula. */
+.slidefoot {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    justify-content:space-between;  /* Distribui os itens no eixo principal. */
+    margin-top:14px;  /* Espaçamento externo superior. */
+    flex-wrap:wrap  /* Permite ou impede quebrar itens em outras linhas. */
+}
+
+.slidefoot .buttons {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:8px  /* Espaçamento entre elementos filhos. */
+}
+
+.slidefoot span {
+    font-size:.88rem;  /* Tamanho das letras. */
+    color:var(--muted)  /* Cor do texto. */
+}
+
+.note {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    flex-wrap:wrap;  /* Permite ou impede quebrar itens em outras linhas. */
+    background:var(--card);  /* Fundo (cor, imagem ou gradiente). */
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    padding:13px 17px;  /* Espaçamento interno. */
+    border-radius:15px;  /* Arredondamento dos cantos. */
+    margin-top:16px  /* Espaçamento externo superior. */
+}
+
+.note p {
+    flex:1;  /* Comportamento do elemento no contêiner flexível. */
+    margin:0;  /* Espaçamento externo. */
+    font-size:.9rem;  /* Tamanho das letras. */
+    color:var(--muted)  /* Cor do texto. */
+}
+
+/* Bloqueio, controles de professor e área prática. */
+.lockbox,.teacher,.activity {
+    padding:clamp(20px,4vw,42px)  /* Espaçamento interno. */
+}
+
+.lockbox {
+    min-height:450px;  /* Altura mínima. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-direction:column;  /* Direção de distribuição dos itens. */
+    gap:15px;  /* Espaçamento entre elementos filhos. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    align-items:flex-start  /* Alinha os elementos filhos no eixo transversal. */
+}
+
+.lockbox h1,.teacher h1 {
+    font:700 2.7rem Playfair,Georgia;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    margin:0  /* Espaçamento externo. */
+}
+
+.lockbox p,.teacher p {
+    line-height:1.6;  /* Altura de cada linha de texto. */
+    color:var(--muted);  /* Cor do texto. */
+    margin:0  /* Espaçamento externo. */
+}
+
+.unlockform {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    flex-wrap:wrap  /* Permite ou impede quebrar itens em outras linhas. */
+}
+
+.unlockform input {
+    width:145px  /* Largura. */
+}
+
+.teacher {
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    background:var(--card);  /* Fundo (cor, imagem ou gradiente). */
+    border-radius:20px;  /* Arredondamento dos cantos. */
+    margin-bottom:16px;  /* Espaçamento externo inferior. */
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:14px  /* Espaçamento entre elementos filhos. */
+}
+
+.teacher .actions {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:8px;  /* Espaçamento entre elementos filhos. */
+    flex-wrap:wrap  /* Permite ou impede quebrar itens em outras linhas. */
+}
+
+.teacher .code {
+    font:700 2.5rem DM,Arial;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    letter-spacing:.2em;  /* Espaço entre caracteres. */
+    color:var(--green)  /* Cor do texto. */
+}
+
+.teacher details {
+    border-top:1px solid var(--line);  /* Borda superior. */
+    padding-top:10px  /* Espaçamento interno superior. */
+}
+
+.teacher summary {
+    cursor:pointer;  /* Aparência do cursor do mouse. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+/* Abas, perguntas, alternativas e respostas. */
+.game-tabs {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:8px;  /* Espaçamento entre elementos filhos. */
+    flex-wrap:wrap;  /* Permite ou impede quebrar itens em outras linhas. */
+    margin:20px 0  /* Espaçamento externo. */
+}
+
+.game-tabs button {
+    flex:1  /* Comportamento do elemento no contêiner flexível. */
+}
+
+.game-tabs .active {
+    background:var(--green);  /* Fundo (cor, imagem ou gradiente). */
+    color:white  /* Cor do texto. */
+}
+
+.activity h1 {
+    font-size:2.25rem  /* Tamanho das letras. */
+}
+
+.activity h2 {
+    font:700 1.6rem Playfair,Georgia  /* Atalho que reúne tamanho, peso e família da fonte. */
+}
+
+.options {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:8px;  /* Espaçamento entre elementos filhos. */
+    margin:14px 0  /* Espaçamento externo. */
+}
+
+.option {
+    text-align:left;  /* Alinhamento do texto. */
+    padding:15px;  /* Espaçamento interno. */
+    background:#fffdf8  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.option.correct {
+    background:#d3eddf;  /* Fundo (cor, imagem ou gradiente). */
+    border-color:#278563;  /* Cor das bordas. */
+    color:#105b45  /* Cor do texto. */
+}
+
+.option.wrong {
+    background:#f9d8d5;  /* Fundo (cor, imagem ou gradiente). */
+    border-color:#b5463d  /* Cor das bordas. */
+}
+
+.feedback {
+    min-height:30px;  /* Altura mínima. */
+    line-height:1.45;  /* Altura de cada linha de texto. */
+    color:var(--muted);  /* Cor do texto. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+.feedback.good {
+    color:var(--green)  /* Cor do texto. */
+}
+
+.feedback.bad {
+    color:var(--coral)  /* Cor do texto. */
+}
+
+.gamehead {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    justify-content:space-between;  /* Distribui os itens no eixo principal. */
+    gap:12px;  /* Espaçamento entre elementos filhos. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    flex-wrap:wrap  /* Permite ou impede quebrar itens em outras linhas. */
+}
+
+.gamehead small {
+    color:var(--muted);  /* Cor do texto. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+/* Caça-palavras: grade e lista de palavras. */
+.puzzle {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:repeat(10,minmax(0,1fr));  /* Quantidade e largura das colunas. */
+    gap:3px;  /* Espaçamento entre elementos filhos. */
+    max-width:520px;  /* Largura máxima. */
+    margin:14px auto  /* Espaçamento externo. */
+}
+
+.cell {
+    min-height:0;  /* Altura mínima. */
+    aspect-ratio:1;  /* Proporção entre largura e altura. */
+    padding:0;  /* Espaçamento interno. */
+    font-size:clamp(.8rem,2.5vw,1.2rem);  /* Tamanho das letras. */
+    border-radius:6px  /* Arredondamento dos cantos. */
+}
+
+.cell.found {
+    background:#c8e4cd;  /* Fundo (cor, imagem ou gradiente). */
+    border-color:var(--green)  /* Cor das bordas. */
+}
+
+.cell.chosen {
+    background:var(--purple);  /* Fundo (cor, imagem ou gradiente). */
+    color:white  /* Cor do texto. */
+}
+
+.wordlist {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-wrap:wrap;  /* Permite ou impede quebrar itens em outras linhas. */
+    gap:6px  /* Espaçamento entre elementos filhos. */
+}
+
+.wordlist span {
+    padding:5px 9px;  /* Espaçamento interno. */
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    border-radius:8px;  /* Arredondamento dos cantos. */
+    font-size:.82rem  /* Tamanho das letras. */
+}
+
+.wordlist .done {
+    text-decoration:line-through;  /* Decoração do texto, como sublinhado. */
+    background:#d6eadb;  /* Fundo (cor, imagem ou gradiente). */
+    color:#205840  /* Cor do texto. */
+}
+
+/* Campos e apresentação inicial do certificado. */
+.field {
+    padding:12px;  /* Espaçamento interno. */
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    border-radius:10px;  /* Arredondamento dos cantos. */
+    background:var(--card);  /* Fundo (cor, imagem ou gradiente). */
+    color:var(--ink);  /* Cor do texto. */
+    min-height:44px;  /* Altura mínima. */
+    min-width:0  /* Largura mínima. */
+}
+
+.cert {
+    padding:24px;  /* Espaçamento interno. */
+    border:3px double var(--purple);  /* Espessura, tipo e cor da borda. */
+    background:#fff9e9;  /* Fundo (cor, imagem ou gradiente). */
+    text-align:center;  /* Alinhamento do texto. */
+    margin-top:15px  /* Espaçamento externo superior. */
+}
+
+.cert h2 {
+    font-family:Playfair,Georgia  /* Família tipográfica e alternativas. */
+}
+
+.cert-form {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    max-width:450px  /* Largura máxima. */
+}
+
+.cert-form label {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:5px  /* Espaçamento entre elementos filhos. */
+}
+
+.cert-form input {
+    width:100%  /* Largura. */
+}
+
+/* Painel de acessibilidade e modos de leitura. */
+.a11yPanel {
+    position:fixed;  /* Tipo de posicionamento na página. */
+    right:20px;  /* Distância em relação à direita. */
+    top:80px;  /* Distância em relação ao topo. */
+    z-index:20;  /* Ordem das camadas sobrepostas. */
+    max-width:calc(100vw - 40px);  /* Largura máxima. */
+    width:300px;  /* Largura. */
+    background:var(--card);  /* Fundo (cor, imagem ou gradiente). */
+    padding:18px;  /* Espaçamento interno. */
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    box-shadow:var(--shadow);  /* Sombra externa ou interna da caixa. */
+    border-radius:18px;  /* Arredondamento dos cantos. */
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:10px  /* Espaçamento entre elementos filhos. */
+}
+
+.a11yPanel label {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    min-height:44px  /* Altura mínima. */
+}
+
+.a11yPanel input {
+    width:20px;  /* Largura. */
+    height:20px  /* Altura. */
+}
+
+.large {
+    font-size:21px  /* Tamanho das letras. */
+}
+
+.contrast {
+    --paper:#000;  /* Cor de fundo geral da aula. */
+    --card:#080808;  /* Cor de fundo dos cartões. */
+    --ink:#fff;  /* Cor principal do texto. */
+    --muted:#f4f4f4;  /* Cor dos textos secundários. */
+    --line:#bdc3c7;  /* Cor das linhas e divisórias. */
+    --purple:#351b73;  /* Cor de destaque dos componentes. */
+    --coral:#ff9e7d;  /* Cor de destaque coral/rosa. */
+    --green:#145e47;  /* Cor verde de destaque e acerto. */
+    --yellow:#ffea00;  /* Cor amarela de destaque. */
+    background:#000  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.contrast .tile,.contrast .letter,.contrast .vowel,.contrast .tip,.contrast .bigletter,.contrast .option,.contrast .cert,.contrast .navlist button.active {
+    background:#161616;  /* Fundo (cor, imagem ou gradiente). */
+    color:white  /* Cor do texto. */
+}
+
+.contrast .letter b,.contrast .tile b,.contrast .cover h1,.contrast a {
+    color:#e8d9ff  /* Cor do texto. */
+}
+
+.contrast .stamp,.contrast .feedback.good {
+    color:#b8fad2  /* Cor do texto. */
+}
+
+.contrast .wordlist .done,.contrast .cell.found,.contrast .option.correct {
+    color:#111;  /* Cor do texto. */
+    background:#a7edb7  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.contrast .option.wrong {
+    color:#111;  /* Cor do texto. */
+    background:#ffb9b5  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.simple .cover img,.simple .coverart,.simple .eyebrow,.simple aside,.simple .note {
+    display:none  /* Modo de disposição: bloco, flex, grid ou oculto. */
+}
+
+.simple .shell {
+    grid-template-columns:1fr;  /* Quantidade e largura das colunas. */
+    max-width:900px  /* Largura máxima. */
+}
+
+.simple .cover {
+    grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+}
+
+.simple .slide {
+    min-height:0  /* Altura mínima. */
+}
+
+.simple .stage {
+    box-shadow:none  /* Sombra externa ou interna da caixa. */
+}
+
+.simple .tip {
+    background:var(--card)  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.simple .pairs {
+    grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+}
+
+.simple .feature {
+    grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+}
+
+.simple .bigletter {
+    font-size:5rem  /* Tamanho das letras. */
+}
+
+footer {
+    max-width:1330px;  /* Largura máxima. */
+    margin:auto;  /* Espaçamento externo. */
+    padding:10px 30px 24px;  /* Espaçamento interno. */
+    color:var(--muted);  /* Cor do texto. */
+    font-size:.78rem  /* Tamanho das letras. */
+}
+
+#status {
+    margin:0;  /* Espaçamento externo. */
+    color:var(--muted);  /* Cor do texto. */
+    font-size:.87rem  /* Tamanho das letras. */
+}
+
+.skip {
+    position:absolute;  /* Tipo de posicionamento na página. */
+    left:-999px  /* Distância em relação à esquerda. */
+}
+
+.skip:focus {
+    left:20px;  /* Distância em relação à esquerda. */
+    top:20px;  /* Distância em relação ao topo. */
+    z-index:50;  /* Ordem das camadas sobrepostas. */
+    background:white;  /* Fundo (cor, imagem ou gradiente). */
+    padding:12px  /* Espaçamento interno. */
+}
+
+body:fullscreen {
+    overflow:auto  /* Comportamento do conteúdo que ultrapassa a caixa. */
+}
+
+body:fullscreen header {
+    padding-top:10px  /* Espaçamento interno superior. */
+}
+
+/* Adaptações para telas menores. */
+/* Regras para telas até a largura indicada. */
+@media(max-width:900px) {
+    .shell {
+        grid-template-columns:1fr;  /* Quantidade e largura das colunas. */
+        gap:10px;  /* Espaçamento entre elementos filhos. */
+        padding:0 14px 17px  /* Espaçamento interno. */
+    }
+    aside {
+        position:static;  /* Tipo de posicionamento na página. */
+        padding:10px 12px;  /* Espaçamento interno. */
+        display:none  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+    header {
+        padding:15px 14px  /* Espaçamento interno. */
+    }
+    .brand {
+        font-size:.95rem  /* Tamanho das letras. */
+    }
+    .toolbar {
+        gap:5px  /* Espaçamento entre elementos filhos. */
+    }
+    .toolbar button {
+        padding:8px;  /* Espaçamento interno. */
+        font-size:.77rem  /* Tamanho das letras. */
+    }
+    .logo {
+        width:38px;  /* Largura. */
+        height:38px  /* Altura. */
+    }
+    .stage,.slide {
+        min-height:430px  /* Altura mínima. */
+    }
+    .cover {
+        min-height:0  /* Altura mínima. */
+    }
+    .slide {
+        padding:24px  /* Espaçamento interno. */
+    }
+    .cover {
+        padding:0  /* Espaçamento interno. */
+    }
+    .cover .copy {
+        padding:28px  /* Espaçamento interno. */
+    }
+    .cover h1 {
+        font-size:3.3rem  /* Tamanho das letras. */
+    }
+    .cover img,.coverart {
+        min-height:300px  /* Altura mínima. */
+    }
+    .slidefoot {
+        margin-top:10px  /* Espaçamento externo superior. */
+    }
+}
+
+/* Regras para telas até a largura indicada. */
+@media(max-width:560px) {
+    header {
+        align-items:flex-start;  /* Alinha os elementos filhos no eixo transversal. */
+        flex-direction:column  /* Direção de distribuição dos itens. */
+    }
+    .toolbar {
+        justify-content:flex-start;  /* Distribui os itens no eixo principal. */
+        width:100%  /* Largura. */
+    }
+    .toolbar button {
+        flex:1  /* Comportamento do elemento no contêiner flexível. */
+    }
+    .cover {
+        grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+    }
+    .cover h1 {
+        font-size:3rem  /* Tamanho das letras. */
+    }
+    .cover .copy {
+        padding:25px  /* Espaçamento interno. */
+    }
+    .cover img {
+        max-height:230px;  /* Altura máxima. */
+        min-height:0;  /* Altura mínima. */
+        object-fit:cover  /* Como a imagem preenche sua caixa sem deformar. */
+    }
+    .coverart {
+        min-height:200px  /* Altura mínima. */
+    }
+    .coverart strong {
+        font-size:110px  /* Tamanho das letras. */
+    }
+    .slide {
+        padding:20px;  /* Espaçamento interno. */
+        min-height:0  /* Altura mínima. */
+    }
+    .stage {
+        min-height:0  /* Altura mínima. */
+    }
+    .slide h2 {
+        font-size:2rem  /* Tamanho das letras. */
+    }
+    .lettergrid {
+        grid-template-columns:repeat(5,minmax(0,1fr));  /* Quantidade e largura das colunas. */
+        gap:6px  /* Espaçamento entre elementos filhos. */
+    }
+    .letter {
+        min-height:67px  /* Altura mínima. */
+    }
+    .letter b {
+        font-size:1.45rem  /* Tamanho das letras. */
+    }
+    .letter span {
+        font-size:.72rem  /* Tamanho das letras. */
+    }
+    .pairs {
+        grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+    }
+    .feature {
+        grid-template-columns:1fr;  /* Quantidade e largura das colunas. */
+        gap:12px  /* Espaçamento entre elementos filhos. */
+    }
+    .bigletter {
+        font-size:5.5rem;  /* Tamanho das letras. */
+        padding:12px  /* Espaçamento interno. */
+    }
+    .vowels {
+        grid-template-columns:repeat(3,1fr)  /* Quantidade e largura das colunas. */
+    }
+    .slidefoot .buttons {
+        width:100%;  /* Largura. */
+        justify-content:space-between  /* Distribui os itens no eixo principal. */
+    }
+    .slidefoot button {
+        flex:1  /* Comportamento do elemento no contêiner flexível. */
+    }
+    .tabbar button {
+        font-size:.87rem;  /* Tamanho das letras. */
+        padding:10px 8px  /* Espaçamento interno. */
+    }
+    .cell {
+        font-size:.92rem;  /* Tamanho das letras. */
+        border-radius:4px  /* Arredondamento dos cantos. */
+    }
+    .note button {
+        width:100%  /* Largura. */
+    }
+    .lockbox {
+        min-height:300px  /* Altura mínima. */
+    }
+    .game-tabs button {
+        font-size:.8rem;  /* Tamanho das letras. */
+        padding:8px  /* Espaçamento interno. */
+    }
+    .large .lettergrid {
+        grid-template-columns:repeat(3,1fr)  /* Quantidade e largura das colunas. */
+    }
+    .large .puzzle {
+        max-width:100%;  /* Largura máxima. */
+        gap:1px  /* Espaçamento entre elementos filhos. */
+    }
+    .large .cell {
+        font-size:.9rem  /* Tamanho das letras. */
+    }
+    .large .vowels {
+        grid-template-columns:repeat(2,1fr)  /* Quantidade e largura das colunas. */
+    }
+}
+
+/* Respeita a preferência do sistema por menos animação. */
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition:none!important;  /* Suaviza a passagem entre estados de estilo. */
+        animation:none!important  /* Nome, duração e repetição da animação CSS. */
+    }
+}
+
+/* Regras de impressão da aula. */
+/* Apenas na impressão ou ao salvar PDF. */
+@media print {
+    body {
+        background:white!important  /* Fundo (cor, imagem ou gradiente). */
+    }
+    header,aside,.tabbar,.slidefoot,.note,footer,.teacher,.a11yPanel,.game-tabs,.no-print {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+    .shell {
+        display:block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+        padding:0  /* Espaçamento interno. */
+    }
+    .stage {
+        border:none;  /* Espessura, tipo e cor da borda. */
+        box-shadow:none  /* Sombra externa ou interna da caixa. */
+    }
+    .activity {
+        padding:0  /* Espaçamento interno. */
+    }
+    .activity>*:not(#completion) {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+    #completion>*:not(#certificate) {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+    .cert:not([hidden]) {
+        display:block!important;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+        margin:15mm;  /* Espaçamento externo. */
+        padding:18mm;  /* Espaçamento interno. */
+        color:#222!important  /* Cor do texto. */
+    }
+    #status {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+}
+
+/* Identidade cultural: México. */
+:root:not(.contrast) {
+    --paper:#fff5df;  /* Cor de fundo geral da aula. */
+    --card:#fffdf6;  /* Cor de fundo dos cartões. */
+    --ink:#263b38;  /* Cor principal do texto. */
+    --muted:#4f675e;  /* Cor dos textos secundários. */
+    --line:#dfcaae;  /* Cor das linhas e divisórias. */
+    --purple:#9d2856;  /* Cor de destaque dos componentes. */
+    --coral:#be5027;  /* Cor de destaque coral/rosa. */
+    --green:#12675d;  /* Cor verde de destaque e acerto. */
+    --yellow:#f6bd36;  /* Cor amarela de destaque. */
+    --shadow:0 15px 45px #92582d1c  /* Sombra padrão dos cartões. */
+}
+
+:root:not(.contrast) body {
+    background:radial-gradient(ellipse at 98% 0,#f6b7b652,transparent 37%),radial-gradient(ellipse at 0 100%,#9bd9ce6b,transparent 45%),repeating-linear-gradient(45deg,#c5803110 0 1px,transparent 1px 20px),var(--paper)  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.mex-banner {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    gap:5px;  /* Espaçamento entre elementos filhos. */
+    height:29px;  /* Altura. */
+    margin:0 10px 13px;  /* Espaçamento externo. */
+    overflow:hidden;  /* Comportamento do conteúdo que ultrapassa a caixa. */
+    position:relative;  /* Tipo de posicionamento na página. */
+    align-items:flex-start  /* Alinha os elementos filhos no eixo transversal. */
+}
+
+.mex-banner:before {
+    content:'';  /* Conteúdo de um pseudoelemento decorativo. */
+    position:absolute;  /* Tipo de posicionamento na página. */
+    top:1px;  /* Distância em relação ao topo. */
+    left:0;  /* Distância em relação à esquerda. */
+    right:0;  /* Distância em relação à direita. */
+    height:1px;  /* Altura. */
+    background:var(--muted);  /* Fundo (cor, imagem ou gradiente). */
+    opacity:.5  /* Opacidade: 0 é transparente, 1 é opaco. */
+}
+
+.mex-banner span {
+    height:24px;  /* Altura. */
+    width:7.9%;  /* Largura. */
+    flex:none;  /* Comportamento do elemento no contêiner flexível. */
+    border-radius:2px;  /* Arredondamento dos cantos. */
+    background-color:var(--coral);  /* Cor do fundo. */
+    background-image:radial-gradient(circle, var(--paper) 0 15%, transparent 17%),radial-gradient(circle, var(--paper) 0 12%, transparent 14%);  /* Imagem de fundo ou gradiente. */
+    background-size:11px 11px;  /* Tamanho da imagem de fundo. */
+    background-position:0 0,5px 5px;  /* Posição da imagem de fundo. */
+    clip-path:polygon(0 0,100% 0,100% 80%,90% 100%,80% 80%,70% 100%,60% 80%,50% 100%,40% 80%,30% 100%,20% 80%,10% 100%,0 80%)  /* Recorta a parte visível do elemento. */
+}
+
+.mex-banner span:nth-child(4n+1) {
+    background-color:#d13a68  /* Cor do fundo. */
+}
+
+.mex-banner span:nth-child(4n+2) {
+    background-color:#e39b18  /* Cor do fundo. */
+}
+
+.mex-banner span:nth-child(4n+3) {
+    background-color:#14998f  /* Cor do fundo. */
+}
+
+.mex-banner span:nth-child(4n+4) {
+    background-color:#59479b  /* Cor do fundo. */
+}
+
+:root:not(.contrast) .cover .copy {
+    background:linear-gradient(135deg,#fffef6,#f9eed5);  /* Fundo (cor, imagem ou gradiente). */
+    border-left:7px solid #1c8f80  /* Borda esquerda. */
+}
+
+:root:not(.contrast) .cover h1 {
+    color:#12675d  /* Cor do texto. */
+}
+
+:root:not(.contrast) .cover h1 em {
+    color:#9d2856  /* Cor do texto. */
+}
+
+.cover img {
+    min-height:485px;  /* Altura mínima. */
+    object-position:52% center  /* Ponto de alinhamento da imagem. */
+}
+
+.travel-name {
+    font-size:.87rem;  /* Tamanho das letras. */
+    line-height:1.55;  /* Altura de cada linha de texto. */
+    border-left:3px solid var(--coral);  /* Borda esquerda. */
+    padding:8px 12px;  /* Espaçamento interno. */
+    color:var(--muted)  /* Cor do texto. */
+}
+
+.travel-name b {
+    color:var(--ink)  /* Cor do texto. */
+}
+
+:root:not(.contrast) .letter:nth-child(3n+1) {
+    background:#fbe1d5  /* Fundo (cor, imagem ou gradiente). */
+}
+
+:root:not(.contrast) .letter:nth-child(3n+2) {
+    background:#dcece2  /* Fundo (cor, imagem ou gradiente). */
+}
+
+:root:not(.contrast) .letter:nth-child(3n) {
+    background:#fff0c5  /* Fundo (cor, imagem ou gradiente). */
+}
+
+:root:not(.contrast) .navlist button.active {
+    background:#f7dfe9;  /* Fundo (cor, imagem ou gradiente). */
+    border-color:#edb6cb;  /* Cor das bordas. */
+    color:#6e183b  /* Cor do texto. */
+}
+
+:root:not(.contrast) .tile {
+    background:#ffebcf  /* Fundo (cor, imagem ou gradiente). */
+}
+
+:root:not(.contrast) .tile:nth-child(2n) {
+    background:#deefe9  /* Fundo (cor, imagem ou gradiente). */
+}
+
+:root:not(.contrast) .vowel {
+    background:#f9dbe8  /* Fundo (cor, imagem ou gradiente). */
+}
+
+:root:not(.contrast) .vowel:nth-child(2n) {
+    background:#cfece3  /* Fundo (cor, imagem ou gradiente). */
+}
+
+.duo-dialog {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:1fr 1fr;  /* Quantidade e largura das colunas. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    margin-top:12px  /* Espaçamento externo superior. */
+}
+
+.speech-card {
+    min-width:0;  /* Largura mínima. */
+    background:var(--card);  /* Fundo (cor, imagem ou gradiente). */
+    border:1px solid var(--line);  /* Espessura, tipo e cor da borda. */
+    border-radius:17px;  /* Arredondamento dos cantos. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    align-items:flex-start;  /* Alinha os elementos filhos no eixo transversal. */
+    padding:13px 12px;  /* Espaçamento interno. */
+    gap:11px;  /* Espaçamento entre elementos filhos. */
+    position:relative  /* Tipo de posicionamento na página. */
+}
+
+.speech-card.prof {
+    border-top:4px solid var(--green)  /* Borda superior. */
+}
+
+.speech-card.meg {
+    border-top:4px solid var(--coral)  /* Borda superior. */
+}
+
+.speech-card img {
+    width:64px;  /* Largura. */
+    height:64px;  /* Altura. */
+    border-radius:50%;  /* Arredondamento dos cantos. */
+    object-fit:cover;  /* Como a imagem preenche sua caixa sem deformar. */
+    flex:none;  /* Comportamento do elemento no contêiner flexível. */
+    border:2px solid var(--line)  /* Espessura, tipo e cor da borda. */
+}
+
+.speech-content {
+    min-width:0;  /* Largura mínima. */
+    flex:1  /* Comportamento do elemento no contêiner flexível. */
+}
+
+.speaker {
+    font-size:.75rem;  /* Tamanho das letras. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    color:var(--purple);  /* Cor do texto. */
+    letter-spacing:.04em  /* Espaço entre caracteres. */
+}
+
+.speech-content p {
+    margin:4px 0;  /* Espaçamento externo. */
+    font-size:.95rem;  /* Tamanho das letras. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    line-height:1.35  /* Altura de cada linha de texto. */
+}
+
+.speech-content .translation {
+    font-size:.81rem;  /* Tamanho das letras. */
+    color:var(--muted);  /* Cor do texto. */
+    font-weight:400  /* Espessura das letras; 700 é negrito. */
+}
+
+.voice-small {
+    padding:6px;  /* Espaçamento interno. */
+    min-width:42px;  /* Largura mínima. */
+    min-height:42px;  /* Altura mínima. */
+    flex:none;  /* Comportamento do elemento no contêiner flexível. */
+    background:var(--paper);  /* Fundo (cor, imagem ou gradiente). */
+    border-radius:50%;  /* Arredondamento dos cantos. */
+    font-size:1rem  /* Tamanho das letras. */
+}
+
+.game-guide {
+    margin:12px 0  /* Espaçamento externo. */
+}
+
+.game-guide .speech-card {
+    max-width:680px  /* Largura máxima. */
+}
+
+.game-guide .speech-card img {
+    animation:hello .35s ease-out  /* Nome, duração e repetição da animação CSS. */
+}
+
+/* Quadros de uma animação: 0% é o início e 100% o final. */
+@keyframes hello {
+    from {
+        transform:scale(.85) rotate(-5deg)  /* Rotação, escala ou deslocamento visual. */
+    }
+    to {
+        transform:none  /* Rotação, escala ou deslocamento visual. */
+    }
+}
+
+.culture-ref {
+    font-size:.86rem;  /* Tamanho das letras. */
+    color:var(--muted)  /* Cor do texto. */
+}
+
+.culture-ref summary {
+    cursor:pointer;  /* Aparência do cursor do mouse. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+.culture-ref p {
+    margin:10px 0  /* Espaçamento externo. */
+}
+
+.simple .mex-banner,.simple .speech-card img {
+    display:none  /* Modo de disposição: bloco, flex, grid ou oculto. */
+}
+
+.simple .duo-dialog {
+    grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+}
+
+.simple .speech-card {
+    border-top-width:1px  /* Espessura da borda superior. */
+}
+
+.contrast .mex-banner {
+    display:none  /* Modo de disposição: bloco, flex, grid ou oculto. */
+}
+
+.contrast .speaker {
+    color:#e8d9ff  /* Cor do texto. */
+}
+
+.contrast .voice-small {
+    color:#fff  /* Cor do texto. */
+}
+
+.large .duo-dialog {
+    grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+}
+
+/* Regras para telas até a largura indicada. */
+@media(max-width:900px) {
+    .cover img {
+        min-height:300px  /* Altura mínima. */
+    }
+    .mex-banner {
+        margin-bottom:8px  /* Espaçamento externo inferior. */
+    }
+    .speech-card {
+        padding:10px;  /* Espaçamento interno. */
+        gap:8px  /* Espaçamento entre elementos filhos. */
+    }
+    .speech-card img {
+        width:49px;  /* Largura. */
+        height:49px  /* Altura. */
+    }
+    .duo-dialog {
+        grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+    }
+}
+
+/* Regras para telas até a largura indicada. */
+@media(max-width:560px) {
+    .cover img {
+        min-height:0;  /* Altura mínima. */
+        max-height:300px;  /* Altura máxima. */
+        object-fit:cover;  /* Como a imagem preenche sua caixa sem deformar. */
+        object-position:center 42%  /* Ponto de alinhamento da imagem. */
+    }
+    .cover .copy {
+        padding:20px  /* Espaçamento interno. */
+    }
+    .cover h1 {
+        font-size:2.9rem  /* Tamanho das letras. */
+    }
+    .mex-banner {
+        height:24px  /* Altura. */
+    }
+    .mex-banner span {
+        height:20px  /* Altura. */
+    }
+    .speech-content p {
+        font-size:.93rem  /* Tamanho das letras. */
+    }
+    .speech-content .translation {
+        font-size:.81rem  /* Tamanho das letras. */
+    }
+    .travel-name {
+        font-size:.8rem  /* Tamanho das letras. */
+    }
+}
+
+/* Apenas na impressão ou ao salvar PDF. */
+@media print {
+    .duo-dialog,.mex-banner,.game-guide {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+}
+
+/* Papel de parede mariachi — aquarela aprovada; conteúdo preservado. */
+@media screen {
+    :root:not(.contrast):not(.simple) body {
+        background-color:#faf4e5;  /* Cor do fundo. */
+        background-image:linear-gradient(rgba(250,244,229,.48),rgba(250,244,229,.48)),url("../imagens/papel_de_parede_mariachi.webp");  /* Imagem de fundo ou gradiente. */
+        background-size:auto,960px auto;  /* Tamanho da imagem de fundo. */
+        background-position:center top;  /* Posição da imagem de fundo. */
+        background-repeat:no-repeat,repeat;  /* Controla a repetição da imagem de fundo. */
+        background-attachment:fixed,fixed;  /* Define se o fundo acompanha a rolagem. */
+    }
+    :root.simple:not(.contrast) body {
+        background:var(--paper);  /* Fundo (cor, imagem ou gradiente). */
+    }
+    :root.contrast body {
+        background:#000;  /* Fundo (cor, imagem ou gradiente). */
+    }
+}
+
+/* Regras para telas até a largura indicada. */
+@media screen and (max-width:560px) {
+    :root:not(.contrast):not(.simple) body {
+        background-size:auto,690px auto;  /* Tamanho da imagem de fundo. */
+        background-attachment:scroll,scroll;  /* Define se o fundo acompanha a rolagem. */
+    }
+}
+
+/* Identidade cromatica mexicana: molduras tricolores aprovadas. */
+@media screen {
+    :root:not(.contrast):not(.simple) {
+        --mx-green:#006847;  /* Verde da paleta do México. */
+        --mx-white:#fffdf5;  /* Branco da paleta do México. */
+        --mx-red:#ce1126;  /* Vermelho da paleta do México. */
+        --mx-border:linear-gradient(90deg,#006847 0%,#006847 24%,#fffdf5 48%,#fffdf5 52%,#ce1126 76%,#ce1126 100%);  /* Gradiente das bordas mexicanas. */
+    }
+    :root:not(.contrast):not(.simple) :is(.tile,.vowel,.letter:not(.special),.bigletter,.detail,.note,.teacher,.speech-card,.toolbar button,.tabbar button,.slidefoot button,.game-tabs button,.dialog-controls button,.note button,.teacher button,.lockbox button,.gamehead button,.option:not(.correct):not(.wrong)) {
+        position:relative;  /* Tipo de posicionamento na página. */
+    }
+    :root:not(.contrast):not(.simple) :is(aside,.stage,.a11yPanel,.tile,.vowel,.letter:not(.special),.bigletter,.detail,.note,.teacher,.speech-card,.toolbar button,.tabbar button,.slidefoot button,.game-tabs button,.dialog-controls button,.note button,.teacher button,.lockbox button,.gamehead button,.option:not(.correct):not(.wrong)) {
+        border-left-color:var(--mx-green);  /* Cor da borda esquerda. */
+        border-right-color:var(--mx-red);  /* Cor da borda direita. */
+    }
+    @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+        :root:not(.contrast):not(.simple) :is(aside,.stage,.a11yPanel,.tile,.vowel,.letter:not(.special),.bigletter,.detail,.note,.teacher,.speech-card,.toolbar button,.tabbar button,.slidefoot button,.game-tabs button,.dialog-controls button,.note button,.teacher button,.lockbox button,.gamehead button,.option:not(.correct):not(.wrong)) {
+            border-color:transparent;  /* Cor das bordas. */
+        }
+        :root:not(.contrast):not(.simple) :is(aside,.stage,.a11yPanel,.tile,.vowel,.letter:not(.special),.bigletter,.detail,.note,.teacher,.speech-card,.toolbar button,.tabbar button,.slidefoot button,.game-tabs button,.dialog-controls button,.note button,.teacher button,.lockbox button,.gamehead button,.option:not(.correct):not(.wrong))::after {
+            content:"";  /* Conteúdo de um pseudoelemento decorativo. */
+            position:absolute;  /* Tipo de posicionamento na página. */
+            inset:0;  /* Distâncias em relação às quatro bordas. */
+            z-index:3;  /* Ordem das camadas sobrepostas. */
+            padding:1.5px;  /* Espaçamento interno. */
+            border-radius:inherit;  /* Arredondamento dos cantos. */
+            background:var(--mx-border);  /* Fundo (cor, imagem ou gradiente). */
+            pointer-events:none;  /* Permite ou impede interação com o ponteiro. */
+            -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);  /* Máscara em navegadores compatíveis com WebKit. */
+            -webkit-mask-composite:xor;  /* Combinação de máscaras na implementação WebKit. */
+            mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);  /* Máscara que controla partes visíveis. */
+            mask-composite:exclude;  /* Modo de combinação das máscaras. */
+        }
+        :root:not(.contrast):not(.simple) :is(.stage,aside)::after {
+            padding:2px;  /* Espaçamento interno. */
+        }
+    }
+    :root:not(.contrast):not(.simple) .stage::before {
+        content:"";  /* Conteúdo de um pseudoelemento decorativo. */
+        position:absolute;  /* Tipo de posicionamento na página. */
+        width:clamp(55px,10%,78px);  /* Largura. */
+        height:5px;  /* Altura. */
+        top:0;  /* Distância em relação ao topo. */
+        left:50%;  /* Distância em relação à esquerda. */
+        transform:translateX(-50%);  /* Rotação, escala ou deslocamento visual. */
+        border-radius:0 0 4px 4px;  /* Arredondamento dos cantos. */
+        background:linear-gradient(90deg,var(--mx-green) 0 33.333%,#fff 33.333% 66.666%,var(--mx-red) 66.666% 100%);  /* Fundo (cor, imagem ou gradiente). */
+        z-index:4;  /* Ordem das camadas sobrepostas. */
+        pointer-events:none;  /* Permite ou impede interação com o ponteiro. */
+    }
+}

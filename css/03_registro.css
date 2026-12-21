@@ -1,0 +1,123 @@
+/* GUIA DE LEITURA:
+   seletor { propriedade: valor; } = escolha do elemento e aparência.
+   .classe seleciona elementos com class; #id seleciona um id específico.
+   :hover, :focus-visible e outros estados mudam o estilo conforme a interação.
+   var(--nome) usa uma variável de cor ou medida; @media adapta por tela/impressão.
+   px = pixels; rem = proporção da fonte raiz; % = proporção do espaço disponível.
+   Não altere nomes de classes sem atualizar também o HTML e o JavaScript.
+   Os comentários são explicações e não são executados pelo navegador. */
+
+/* Cadastro de aluno e dados da sessão. */
+
+/* Formulário e inscrição do estudante. */
+.registration {
+    padding:clamp(24px,5vw,52px);  /* Espaçamento interno. */
+    min-height:420px;  /* Altura mínima. */
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    align-content:center;  /* Distribui as linhas dentro do espaço disponível. */
+    gap:14px;  /* Espaçamento entre elementos filhos. */
+    max-width:780px;  /* Largura máxima. */
+    margin:auto  /* Espaçamento externo. */
+}
+
+.registration h1 {
+    font:700 clamp(2rem,4vw,3rem) Playfair,Georgia;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    margin:0  /* Espaçamento externo. */
+}
+
+.registration p {
+    line-height:1.55;  /* Altura de cada linha de texto. */
+    color:var(--muted);  /* Cor do texto. */
+    margin:0  /* Espaçamento externo. */
+}
+
+.registration .cert-form {
+    max-width:100%;  /* Largura máxima. */
+    gap:15px  /* Espaçamento entre elementos filhos. */
+}
+
+.registration .cert-form label {
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+.registration .privacy-note {
+    font-size:.88rem  /* Tamanho das letras. */
+}
+
+/* Identificação e controles da tentativa. */
+.student-session {
+    margin:12px 0;  /* Espaçamento externo. */
+    padding:12px 14px;  /* Espaçamento interno. */
+    border-left:4px solid var(--green);  /* Borda esquerda. */
+    border-radius:8px;  /* Arredondamento dos cantos. */
+    background:var(--card);  /* Fundo (cor, imagem ou gradiente). */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    justify-content:space-between;  /* Distribui os itens no eixo principal. */
+    gap:12px;  /* Espaçamento entre elementos filhos. */
+    flex-wrap:wrap;  /* Permite ou impede quebrar itens em outras linhas. */
+    overflow-wrap:anywhere  /* Permite quebrar palavras compridas. */
+}
+
+.student-session p {
+    margin:0;  /* Espaçamento externo. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+.cert {
+    overflow-wrap:anywhere;  /* Permite quebrar palavras compridas. */
+    border-radius:12px  /* Arredondamento dos cantos. */
+}
+
+.cert-brand {
+    font-size:.9rem;  /* Tamanho das letras. */
+    letter-spacing:.09em;  /* Espaço entre caracteres. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+.cert-proof {
+    margin:20px auto 10px;  /* Espaçamento externo. */
+    border-top:1px solid var(--line);  /* Borda superior. */
+    padding-top:15px;  /* Espaçamento interno superior. */
+    font-size:.85rem;  /* Tamanho das letras. */
+    overflow-wrap:anywhere  /* Permite quebrar palavras compridas. */
+}
+
+.cert-proof p {
+    font-family:DM,Arial,sans-serif;  /* Família tipográfica e alternativas. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    letter-spacing:.06em;  /* Espaço entre caracteres. */
+    margin:6px 0 13px  /* Espaçamento externo. */
+}
+
+.cert-actions {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    flex-wrap:wrap;  /* Permite ou impede quebrar itens em outras linhas. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    margin-top:20px  /* Espaçamento externo superior. */
+}
+
+#verifyResult {
+    flex-basis:100%;  /* Tamanho inicial do item flexível. */
+    margin:0;  /* Espaçamento externo. */
+    font-size:.88rem  /* Tamanho das letras. */
+}
+
+/* Apenas na impressão ou ao salvar PDF. */
+@media print {
+    #certificate {
+        background:white!important;  /* Fundo (cor, imagem ou gradiente). */
+        color:#172b32!important;  /* Cor do texto. */
+        border:3px double #006847!important;  /* Espessura, tipo e cor da borda. */
+        margin:8mm!important;  /* Espaçamento externo. */
+        padding:12mm!important;  /* Espaçamento interno. */
+        break-inside:avoid  /* Controla quebras de página dentro do elemento. */
+    }
+    #certificate * {
+        color:#172b32!important  /* Cor do texto. */
+    }
+    #certificate .no-print {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+}

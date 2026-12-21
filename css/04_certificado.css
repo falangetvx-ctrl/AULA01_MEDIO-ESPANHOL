@@ -1,0 +1,441 @@
+/* GUIA DE LEITURA:
+   seletor { propriedade: valor; } = escolha do elemento e aparência.
+   .classe seleciona elementos com class; #id seleciona um id específico.
+   :hover, :focus-visible e outros estados mudam o estilo conforme a interação.
+   var(--nome) usa uma variável de cor ou medida; @media adapta por tela/impressão.
+   px = pixels; rem = proporção da fonte raiz; % = proporção do espaço disponível.
+   Não altere nomes de classes sem atualizar também o HTML e o JavaScript.
+   Os comentários são explicações e não são executados pelo navegador. */
+
+/* Certificado convencional, layout e impressão. */
+
+#certificate.cert {
+    padding:0;  /* Espaçamento interno. */
+    border:0;  /* Espessura, tipo e cor da borda. */
+    background:transparent;  /* Fundo (cor, imagem ou gradiente). */
+    text-align:left;  /* Alinhamento do texto. */
+    margin:18px 0 0;  /* Espaçamento externo. */
+    box-shadow:none;  /* Sombra externa ou interna da caixa. */
+    max-width:100%;  /* Largura máxima. */
+    overflow:visible  /* Comportamento do conteúdo que ultrapassa a caixa. */
+}
+
+/* Composição principal do certificado. */
+#certificate .gift-card {
+    --gift-ink:#203e37;  /* Cor do texto do certificado. */
+    --gift-green:#075d49;  /* Verde do certificado. */
+    --gift-gold:#9b742d;  /* Dourado do certificado. */
+    box-sizing:border-box;  /* Inclui borda e preenchimento no cálculo do tamanho. */
+    isolation:isolate;  /* Cria contexto independente de empilhamento. */
+    position:relative;  /* Tipo de posicionamento na página. */
+    overflow:hidden;  /* Comportamento do conteúdo que ultrapassa a caixa. */
+    background:#fffaf0;  /* Fundo (cor, imagem ou gradiente). */
+    color:var(--gift-ink);  /* Cor do texto. */
+    border:2px solid #b69250;  /* Espessura, tipo e cor da borda. */
+    border-radius:22px;  /* Arredondamento dos cantos. */
+    box-shadow:0 16px 32px #173c3129  /* Sombra externa ou interna da caixa. */
+}
+
+#certificate .gift-card::after {
+    content:"";  /* Conteúdo de um pseudoelemento decorativo. */
+    position:absolute;  /* Tipo de posicionamento na página. */
+    inset:7px;  /* Distâncias em relação às quatro bordas. */
+    border:1px solid #b692507d;  /* Espessura, tipo e cor da borda. */
+    border-radius:15px;  /* Arredondamento dos cantos. */
+    pointer-events:none;  /* Permite ou impede interação com o ponteiro. */
+    z-index:3  /* Ordem das camadas sobrepostas. */
+}
+
+#certificate .gift-tricolor {
+    height:7px;  /* Altura. */
+    background:linear-gradient(90deg,#006847 0 33.333%,#fffdf5 33.333% 66.666%,#ce1126 66.666% 100%)  /* Fundo (cor, imagem ou gradiente). */
+}
+
+#certificate .gift-layout {
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);  /* Quantidade e largura das colunas. */
+    align-items:stretch  /* Alinha os elementos filhos no eixo transversal. */
+}
+
+/* Textos e dados do estudante. */
+#certificate .gift-content {
+    padding:clamp(22px,3.4vw,38px);  /* Espaçamento interno. */
+    min-width:0  /* Largura mínima. */
+}
+
+#certificate .gift-brand {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    justify-content:flex-start;  /* Distribui os itens no eixo principal. */
+    gap:10px;  /* Espaçamento entre elementos filhos. */
+    margin:0 0 24px;  /* Espaçamento externo. */
+    padding:0;  /* Espaçamento interno. */
+    max-width:none;  /* Largura máxima. */
+    text-align:left;  /* Alinhamento do texto. */
+    color:#173c32  /* Cor do texto. */
+}
+
+#certificate .gift-monogram {
+    width:43px;  /* Largura. */
+    height:43px;  /* Altura. */
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    place-items:center;  /* Alinhamento nos dois eixos da grade. */
+    border:1px solid #c5a66f;  /* Espessura, tipo e cor da borda. */
+    border-radius:50%;  /* Arredondamento dos cantos. */
+    background:#075d49;  /* Fundo (cor, imagem ou gradiente). */
+    color:#fffaf0;  /* Cor do texto. */
+    font:700 1.25rem Playfair,Georgia,serif;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    flex:none  /* Comportamento do elemento no contêiner flexível. */
+}
+
+#certificate .gift-brand strong {
+    display:block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    font-size:.98rem;  /* Tamanho das letras. */
+    line-height:1.25  /* Altura de cada linha de texto. */
+}
+
+#certificate .gift-brand small {
+    display:block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    font-size:.67rem;  /* Tamanho das letras. */
+    letter-spacing:.15em;  /* Espaço entre caracteres. */
+    color:#72582c;  /* Cor do texto. */
+    margin-top:4px  /* Espaçamento externo superior. */
+}
+
+#certificate .gift-eyebrow {
+    font-size:.67rem;  /* Tamanho das letras. */
+    letter-spacing:.16em;  /* Espaço entre caracteres. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    color:#806124;  /* Cor do texto. */
+    margin-bottom:7px  /* Espaçamento externo inferior. */
+}
+
+#certificate .gift-title {
+    font:700 clamp(1.9rem,3.8vw,3.3rem)/1.08 Playfair,Georgia,serif;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    color:#075d49;  /* Cor do texto. */
+    margin:0 0 19px;  /* Espaçamento externo. */
+    letter-spacing:-.035em  /* Espaço entre caracteres. */
+}
+
+#certificate .gift-presented {
+    font-size:.88rem;  /* Tamanho das letras. */
+    margin:0 0 6px;  /* Espaçamento externo. */
+    color:#6e624d  /* Cor do texto. */
+}
+
+#certificate #certName {
+    font:700 clamp(1.4rem,2.6vw,2.25rem)/1.18 Playfair,Georgia,serif;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    overflow-wrap:anywhere;  /* Permite quebrar palavras compridas. */
+    color:#203e37;  /* Cor do texto. */
+    margin:0 0 9px  /* Espaçamento externo. */
+}
+
+#certificate .gift-student {
+    font-size:.83rem;  /* Tamanho das letras. */
+    color:#3d5147;  /* Cor do texto. */
+    line-height:1.4;  /* Altura de cada linha de texto. */
+    margin:0 0 17px  /* Espaçamento externo. */
+}
+
+#certificate .gift-student p {
+    margin:3px 0  /* Espaçamento externo. */
+}
+
+#certificate .gift-course {
+    border-top:1px solid #d4bd8f;  /* Borda superior. */
+    border-bottom:1px solid #d4bd8f;  /* Borda inferior. */
+    padding:12px 0;  /* Espaçamento interno. */
+    margin:16px 0 13px  /* Espaçamento externo. */
+}
+
+#certificate .gift-course span {
+    font-size:.66rem;  /* Tamanho das letras. */
+    color:#8e422f;  /* Cor do texto. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    letter-spacing:.13em  /* Espaço entre caracteres. */
+}
+
+#certificate .gift-course h3 {
+    font:700 clamp(1.15rem,2.1vw,1.5rem)/1.25 Playfair,Georgia,serif;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    margin:5px 0;  /* Espaçamento externo. */
+    color:#075d49  /* Cor do texto. */
+}
+
+#certificate .gift-course p {
+    font-size:.83rem;  /* Tamanho das letras. */
+    line-height:1.4;  /* Altura de cada linha de texto. */
+    margin:0;  /* Espaçamento externo. */
+    color:#384f45  /* Cor do texto. */
+}
+
+#certificate #certScore {
+    font-size:.75rem;  /* Tamanho das letras. */
+    line-height:1.4;  /* Altura de cada linha de texto. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    margin:8px 0;  /* Espaçamento externo. */
+    color:#075d49  /* Cor do texto. */
+}
+
+#certificate #certDate {
+    font-size:.78rem;  /* Tamanho das letras. */
+    margin:5px 0 0;  /* Espaçamento externo. */
+    color:#665f54  /* Cor do texto. */
+}
+
+/* Arte, selo e personagens do certificado. */
+#certificate .gift-art {
+    background-color:#f3e6cc;  /* Cor do fundo. */
+    background-image:linear-gradient(160deg,rgba(255,248,228,.46),rgba(230,211,166,.48)),url("../imagens/papel_de_parede_mariachi.webp");  /* Imagem de fundo ou gradiente. */
+    background-size:cover,720px auto;  /* Tamanho da imagem de fundo. */
+    background-position:center;  /* Posição da imagem de fundo. */
+    position:relative;  /* Tipo de posicionamento na página. */
+    min-width:0;  /* Largura mínima. */
+    padding:23px 11px 23px;  /* Espaçamento interno. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-direction:column;  /* Direção de distribuição dos itens. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    overflow:hidden;  /* Comportamento do conteúdo que ultrapassa a caixa. */
+    border-left:1px solid #c4a671;  /* Borda esquerda. */
+    text-align:center  /* Alinhamento do texto. */
+}
+
+#certificate .gift-seal {
+    position:relative;  /* Tipo de posicionamento na página. */
+    flex:none;  /* Comportamento do elemento no contêiner flexível. */
+    isolation:isolate;  /* Cria contexto independente de empilhamento. */
+    width:clamp(98px,12vw,130px);  /* Largura. */
+    aspect-ratio:1;  /* Proporção entre largura e altura. */
+    border-radius:50%;  /* Arredondamento dos cantos. */
+    border:3px double #79571f;  /* Espessura, tipo e cor da borda. */
+    outline:1px solid #ad8a40;  /* Contorno de foco sem alterar o tamanho da caixa. */
+    outline-offset:3px;  /* Distância do contorno até a borda. */
+    background:radial-gradient(circle at 29% 24%,#fcf0bd,#dcb970 54%,#a67b35 100%);  /* Fundo (cor, imagem ou gradiente). */
+    box-shadow:0 5px 16px #78542238;  /* Sombra externa ou interna da caixa. */
+    color:#563c14;  /* Cor do texto. */
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    flex-direction:column;  /* Direção de distribuição dos itens. */
+    align-items:center;  /* Alinha os elementos filhos no eixo transversal. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    gap:3px;  /* Espaçamento entre elementos filhos. */
+    margin:1px 0 8px  /* Espaçamento externo. */
+}
+
+#certificate .gift-seal::after {
+    content:"";  /* Conteúdo de um pseudoelemento decorativo. */
+    position:absolute;  /* Tipo de posicionamento na página. */
+    inset:7px;  /* Distâncias em relação às quatro bordas. */
+    border:1px dashed #96702d;  /* Espessura, tipo e cor da borda. */
+    border-radius:50%;  /* Arredondamento dos cantos. */
+    pointer-events:none  /* Permite ou impede interação com o ponteiro. */
+}
+
+#certificate .seal-star {
+    font-size:1.5rem;  /* Tamanho das letras. */
+    line-height:1;  /* Altura de cada linha de texto. */
+    color:#6e4b17;  /* Cor do texto. */
+    text-shadow:0 1px #fff1bf  /* Sombra do texto. */
+}
+
+#certificate .gift-seal strong {
+    font:700 .65rem/1.15 DM,Arial,sans-serif;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    letter-spacing:.04em;  /* Espaço entre caracteres. */
+    max-width:83%  /* Largura máxima. */
+}
+
+#certificate .seal-sub {
+    font-size:.58rem;  /* Tamanho das letras. */
+    letter-spacing:.07em;  /* Espaço entre caracteres. */
+    font-weight:700  /* Espessura das letras; 700 é negrito. */
+}
+
+#certificate .gift-duo {
+    display:flex;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    justify-content:center;  /* Distribui os itens no eixo principal. */
+    align-items:flex-end;  /* Alinha os elementos filhos no eixo transversal. */
+    min-width:0;  /* Largura mínima. */
+    width:100%;  /* Largura. */
+    margin:0 auto;  /* Espaçamento externo. */
+    filter:drop-shadow(0 5px 3px #61471f40)  /* Efeito visual aplicado ao elemento. */
+}
+
+#certificate .gift-duo img {
+    display:block;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    object-fit:contain;  /* Como a imagem preenche sua caixa sem deformar. */
+    object-position:center bottom;  /* Ponto de alinhamento da imagem. */
+    height:auto;  /* Altura. */
+    min-width:0;  /* Largura mínima. */
+    flex:none  /* Comportamento do elemento no contêiner flexível. */
+}
+
+#certificate #certProfArt {
+    width:68%;  /* Largura. */
+    max-width:258px  /* Largura máxima. */
+}
+
+#certificate #certMegArt {
+    width:57%;  /* Largura. */
+    margin-left:-26%;  /* Espaçamento externo esquerdo. */
+    max-width:218px  /* Largura máxima. */
+}
+
+#certificate .gift-duo-label {
+    background:#075d49;  /* Fundo (cor, imagem ou gradiente). */
+    color:#fffaf0;  /* Cor do texto. */
+    border:1px solid #c3a66b;  /* Espessura, tipo e cor da borda. */
+    border-radius:40px;  /* Arredondamento dos cantos. */
+    font-size:.77rem;  /* Tamanho das letras. */
+    font-weight:700;  /* Espessura das letras; 700 é negrito. */
+    padding:6px 13px;  /* Espaçamento interno. */
+    margin:4px 0 2px;  /* Espaçamento externo. */
+    white-space:normal  /* Tratamento de espaços e quebras no texto. */
+}
+
+#certificate .gift-cheer {
+    font:700 1.08rem Playfair,Georgia,serif;  /* Atalho que reúne tamanho, peso e família da fonte. */
+    color:#6b4c20;  /* Cor do texto. */
+    margin:9px 0 0  /* Espaçamento externo. */
+}
+
+/* Informações de conferência local. */
+#certificate .gift-proof {
+    background:#eee1c4;  /* Fundo (cor, imagem ou gradiente). */
+    border-top:1px solid #bda363;  /* Borda superior. */
+    display:grid;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);  /* Quantidade e largura das colunas. */
+    gap:5px 16px;  /* Espaçamento entre elementos filhos. */
+    margin:0;  /* Espaçamento externo. */
+    padding:13px clamp(20px,3.4vw,38px) 16px;  /* Espaçamento interno. */
+    color:#273c32;  /* Cor do texto. */
+    font-size:.72rem;  /* Tamanho das letras. */
+    text-align:left  /* Alinhamento do texto. */
+}
+
+#certificate .gift-proof strong {
+    font-size:.68rem;  /* Tamanho das letras. */
+    color:#5b4b30;  /* Cor do texto. */
+    display:block  /* Modo de disposição: bloco, flex, grid ou oculto. */
+}
+
+#certificate .gift-proof p {
+    font-size:.72rem;  /* Tamanho das letras. */
+    letter-spacing:.025em;  /* Espaço entre caracteres. */
+    margin:3px 0 1px;  /* Espaçamento externo. */
+    overflow-wrap:anywhere  /* Permite quebrar palavras compridas. */
+}
+
+#certificate .gift-proof small {
+    grid-column:1/-1;  /* Colunas ocupadas pelo elemento. */
+    font-size:.64rem;  /* Tamanho das letras. */
+    line-height:1.25;  /* Altura de cada linha de texto. */
+    color:#665f50;  /* Cor do texto. */
+    margin:2px 0 0  /* Espaçamento externo. */
+}
+
+#certificate .cert-actions {
+    margin-top:15px  /* Espaçamento externo superior. */
+}
+
+/* Regras para telas até a largura indicada. */
+@media screen and (max-width:680px) {
+    #certificate .gift-layout {
+        grid-template-columns:1fr  /* Quantidade e largura das colunas. */
+    }
+    #certificate .gift-art {
+        border-left:0;  /* Borda esquerda. */
+        border-top:1px solid #d4bd8f;  /* Borda superior. */
+        padding:20px 20px 25px  /* Espaçamento interno. */
+    }
+    #certificate .gift-content {
+        padding:25px 23px  /* Espaçamento interno. */
+    }
+    #certificate .gift-duo {
+        max-width:330px  /* Largura máxima. */
+    }
+    #certificate .gift-proof {
+        grid-template-columns:1fr;  /* Quantidade e largura das colunas. */
+        gap:8px;  /* Espaçamento entre elementos filhos. */
+        padding:15px 23px 19px  /* Espaçamento interno. */
+    }
+    #certificate .gift-brand {
+        margin-bottom:17px  /* Espaçamento externo inferior. */
+    }
+}
+
+@media screen {
+    .contrast #certificate .gift-card,.contrast #certificate .gift-art,.contrast #certificate .gift-proof {
+        background:#080808!important;  /* Fundo (cor, imagem ou gradiente). */
+        color:#fff!important;  /* Cor do texto. */
+        border-color:#fff!important  /* Cor das bordas. */
+    }
+    .contrast #certificate .gift-card p,.contrast #certificate .gift-card h2,.contrast #certificate .gift-card h3,.contrast #certificate .gift-brand,.contrast #certificate .gift-brand small,.contrast #certificate .gift-eyebrow,.contrast #certificate .gift-proof strong,.contrast #certificate .gift-proof small,.contrast #certificate .gift-course span {
+        color:#fff!important  /* Cor do texto. */
+    }
+}
+
+/* Apenas na impressão ou ao salvar PDF. */
+@media print {
+    @page {
+        size:A4 landscape;  /* Formato e orientação do papel na impressão. */
+        margin:10mm  /* Espaçamento externo. */
+    }
+    #certificate.cert:not([hidden]) {
+        display:block!important;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+        padding:0!important;  /* Espaçamento interno. */
+        margin:0 auto!important;  /* Espaçamento externo. */
+        border:0!important;  /* Espessura, tipo e cor da borda. */
+        background:none!important;  /* Fundo (cor, imagem ou gradiente). */
+        box-shadow:none!important;  /* Sombra externa ou interna da caixa. */
+        width:100%;  /* Largura. */
+        max-width:255mm;  /* Largura máxima. */
+        break-inside:avoid  /* Controla quebras de página dentro do elemento. */
+    }
+    #certificate .gift-card {
+        border:2px solid #b69250!important;  /* Espessura, tipo e cor da borda. */
+        background:#fffaf0!important;  /* Fundo (cor, imagem ou gradiente). */
+        box-shadow:none!important;  /* Sombra externa ou interna da caixa. */
+        -webkit-print-color-adjust:exact;  /* Ajuste de fidelidade de cor na impressão WebKit. */
+        print-color-adjust:exact  /* Solicita manter as cores na impressão. */
+    }
+    #certificate .gift-layout {
+        grid-template-columns:1.55fr 1fr  /* Quantidade e largura das colunas. */
+    }
+    #certificate .gift-content {
+        padding:8mm  /* Espaçamento interno. */
+    }
+    #certificate .gift-brand {
+        display:flex!important;  /* Modo de disposição: bloco, flex, grid ou oculto. */
+        margin:0 0 5mm!important  /* Espaçamento externo. */
+    }
+    #certificate .gift-title {
+        font-size:32pt  /* Tamanho das letras. */
+    }
+    #certificate #certName {
+        font-size:22pt  /* Tamanho das letras. */
+    }
+    #certificate .gift-art {
+        padding:6mm  /* Espaçamento interno. */
+    }
+    #certificate .gift-proof {
+        padding:4mm 8mm 5mm;  /* Espaçamento interno. */
+        grid-template-columns:1.25fr 1fr  /* Quantidade e largura das colunas. */
+    }
+    #certificate .gift-seal {
+        width:29mm  /* Largura. */
+    }
+    #certificate .gift-duo {
+        max-width:90mm  /* Largura máxima. */
+    }
+    #certificate .gift-monogram,#certificate .gift-duo-label {
+        color:#fffaf0!important  /* Cor do texto. */
+    }
+    #certificate .gift-title,#certificate .gift-course h3,#certificate #certScore {
+        color:#075d49!important  /* Cor do texto. */
+    }
+    #certificate .no-print {
+        display:none!important  /* Modo de disposição: bloco, flex, grid ou oculto. */
+    }
+    #activityView {
+        overflow:visible!important  /* Comportamento do conteúdo que ultrapassa a caixa. */
+    }
+}

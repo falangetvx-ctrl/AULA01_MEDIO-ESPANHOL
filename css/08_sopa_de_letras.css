@@ -1,0 +1,244 @@
+/* =========================================================
+   ATIVIDADE 3: SOPA DE LETRAS — MISTERIOS DE MÉXICO
+   Estilos somente do novo módulo. Tema: azul, vermelho, verde.
+   ========================================================= */
+
+/* Esconde os personagens acima da atividade apenas nesta aba.
+   O diálogo dos slides e dos demais jogos permanece inalterado. */
+#activity.as-sopa-ativa #gameGuide { display: none; }
+#asSopa {
+    --sopa-azul: #102f58;
+    --sopa-coluna: #154b91;
+    --sopa-linha: #a71728;
+    --sopa-verde: #176a36;
+    --sopa-fundo: #fffcf5;
+    --sopa-borda: #d2c8b5;
+    --sopa-texto: #172a3d;
+    --sopa-cinza: #5f6d76;
+    color: var(--sopa-texto);
+    container-type: inline-size;
+}
+#asSopa .as-sopa-topo {
+    display: grid;
+    grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);
+    gap: 12px;
+    margin: 0 0 14px;
+}
+#asSopa .as-sopa-topo h2 {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font: 700 clamp(1.15rem,2.25vw,1.8rem) DM,Arial,sans-serif;
+    padding: 12px;
+    margin: 0;
+    background: var(--sopa-azul);
+    color: white;
+    border-radius: 14px;
+}
+#asSopa .as-sopa-progresso {
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    text-align: center;
+    background: var(--sopa-fundo);
+    padding: 12px;
+    border: 1px solid var(--sopa-borda);
+    border-radius: 14px;
+}
+#asSopa progress {
+    width: 100%;
+    height: 14px;
+    accent-color: var(--sopa-verde);
+}
+#asSopa .as-sopa-layout {
+    display: grid;
+    grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+    gap: 12px;
+    align-items: stretch;
+}
+#asSopa .as-sopa-painel {
+    min-width: 0;
+    background: var(--sopa-fundo);
+    border: 1px solid var(--sopa-borda);
+    border-radius: 17px;
+    padding: clamp(12px,1.5vw,22px);
+}
+#asSopa .as-sopa-esquerda { display: flex; flex-direction: column; gap: 10px; }
+#asSopa .as-sopa-numero {
+    color: var(--sopa-linha);
+    text-transform: uppercase;
+    font-size: .8rem;
+    font-weight: 700;
+}
+#asSopa #asSopaDica {
+    font: 700 clamp(1.2rem,2.3vw,1.65rem)/1.25 DM,Arial,sans-serif;
+    color: var(--sopa-azul);
+    margin: 0;
+    outline-offset: 4px;
+}
+#asSopa p { margin: 0; }
+#asSopa .as-sopa-ouvir {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: space-between;
+    color: var(--sopa-cinza);
+    font-size: .9rem;
+}
+#asSopa .as-sopa-texto {
+    border: 0;
+    color: var(--sopa-azul);
+    background: transparent;
+    text-decoration: underline;
+    font-size: .8rem;
+    min-height: 32px;
+    padding: 5px;
+}
+#asSopa .as-sopa-nav-label { font-weight: 700; margin-top: 3px; }
+#asSopa .as-sopa-questoes {
+    display: grid;
+    grid-template-columns: repeat(10,minmax(0,1fr));
+    gap: 5px;
+}
+#asSopa .as-sopa-questoes button {
+    min-width: 0;
+    min-height: 40px;
+    padding: 5px 1px;
+    border: 1px solid #d3c8b7;
+    border-radius: 8px;
+    background: #f5f1e9;
+    color: #172a3d;
+}
+#asSopa .as-sopa-questoes button.feita { background: var(--sopa-verde); border-color: var(--sopa-verde); color:white; }
+#asSopa .as-sopa-questoes button.pulada { background:#fff1d7; border-color:#dba84c; color:#79510f; }
+#asSopa .as-sopa-questoes button[aria-current="step"] { outline: 2px solid var(--sopa-azul); outline-offset: 2px; }
+#asSopa .as-sopa-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 13px;
+    color: var(--sopa-cinza);
+    font-size: .78rem;
+}
+#asSopa .as-sopa-legenda span { display: inline-flex; gap: 5px; align-items: center; }
+#asSopa .as-sopa-legenda i { height: 9px; width: 9px; border-radius: 2px; background: #d3c8b7; }
+#asSopa .as-sopa-legenda i.feita { background: var(--sopa-verde); }
+#asSopa .as-sopa-legenda i.pulada { background: #dba84c; }
+#asSopa .as-sopa-descoberta {
+    display: grid;
+    align-content: center;
+    gap: 12px;
+    flex: 1;
+    border: 1px dashed #c9c1ac;
+    border-radius: 16px;
+    background: #f6f1e6;
+    padding: clamp(12px,1.3vw,18px);
+    min-height: 170px;
+}
+#asSopa .as-sopa-descoberta h3 { margin: 0; font:700 1.2rem DM,Arial,sans-serif; }
+#asSopa .as-sopa-descoberta.as-sopa-acerto {
+    background: #edf6ea;
+    border: 1px solid #9abf9f;
+}
+#asSopa .as-sopa-selo {
+    justify-self: start;
+    padding: 7px 10px;
+    border-radius: 18px;
+    color: white;
+    background: var(--sopa-verde);
+    text-transform: uppercase;
+    font-size: .75rem;
+}
+#asSopa .as-sopa-revelacao {
+    display: grid;
+    grid-template-columns: minmax(70px,.72fr) minmax(0,1.3fr);
+    align-items: start;
+    gap: 12px;
+}
+#asSopa .as-sopa-figura { text-align: center; }
+#asSopa .as-sopa-figura img {
+    width: 100%; height: auto; display: block;
+    max-width: 180px;
+    margin: 0 auto;
+    border: 1px solid #c4b79a;
+    border-radius: 12px;
+    image-rendering: pixelated;
+    background: #fff1d3;
+}
+#asSopa .as-sopa-revelacao h3 { font-size: clamp(1.2rem,2vw,1.65rem); color:var(--sopa-azul); overflow-wrap:anywhere; }
+#asSopa .as-sopa-traducao { display:block; color: var(--sopa-verde); font-size:1.13rem; margin:3px 0 7px; }
+#asSopa .as-sopa-revelacao p { line-height:1.4; font-size:.92rem; }
+#asSopa .as-sopa-feedback { min-height: 1.4em; font-size: .85rem; color:var(--sopa-cinza); }
+#asSopa .as-sopa-feedback.good { color: var(--sopa-verde); font-weight:700; }
+#asSopa .as-sopa-feedback.bad { color: #a71728; font-weight:700; }
+#asSopa .as-sopa-navegacao {
+    display: grid;
+    grid-template-columns: minmax(0,.8fr) minmax(0,1fr) minmax(0,1.25fr);
+    gap: 7px;
+    padding-top: 10px;
+    border-top:1px solid var(--sopa-borda);
+}
+#asSopa .as-sopa-navegacao button { min-width:0; min-height:44px; padding:7px 5px; font-size:.82rem; border-radius:10px; line-height:1.2; }
+#asSopa .as-sopa-navegacao .as-sopa-primary { color:white; background:var(--sopa-verde); border-color:var(--sopa-verde); }
+/* Grade com 13 colunas + a numeração da linha. A primeira coluna e
+   primeira linha têm cores diferentes, iguais às da Atividade 2. */
+#asSopa .as-sopa-direita h3 { font:700 1.1rem DM,Arial,sans-serif; color:var(--sopa-azul); margin:0 0 5px; text-transform:uppercase; }
+#asSopa .as-sopa-direita p { color:var(--sopa-cinza); font-size:.9rem; margin-bottom:10px; }
+#asSopa .as-sopa-scroll { max-width:100%; overflow-x:auto; padding:3px; }
+#asSopa .as-sopa-grid {
+    display: grid;
+    grid-template-columns: minmax(0,.78fr) repeat(13,minmax(0,1fr));
+    gap: 1px;
+    min-width: 300px;
+    max-width: 680px;
+    margin: 0 auto;
+    user-select: none;
+    touch-action: none;
+}
+#asSopa .as-sopa-col,#asSopa .as-sopa-row {
+    display:grid; place-items:center;
+    color:white; font-weight:700; font-size:clamp(.65rem,1.12vw,.92rem);
+    border-radius:4px;
+    height:100%;
+    min-height: 20px;
+}
+#asSopa .as-sopa-col { background:var(--sopa-coluna); padding:5px 0; }
+#asSopa .as-sopa-row { background:var(--sopa-linha); }
+#asSopa .as-sopa-grid button {
+    display:grid; place-items:center;
+    min-height:0; min-width:0; aspect-ratio:1;
+    padding:0; border:1px solid #e2d8c6; border-radius:3px;
+    line-height:1; color:var(--sopa-azul); background:#fbf7ee;
+    font-family:DM,Arial,sans-serif; font-size:clamp(.75rem,1.45vw,1.15rem); font-weight:700;
+    touch-action:none;
+}
+#asSopa .as-sopa-grid button:nth-child(even) { background:#f4ecdb; }
+#asSopa .as-sopa-grid button.achou { background:var(--as-cor-achou,#b9d7ec); border-color:transparent; }
+#asSopa .as-sopa-grid button.atual { background:var(--sopa-verde); color:white; border-color:var(--sopa-verde); }
+#asSopa .as-sopa-grid button.selecionou { background:var(--sopa-azul); color:white; border-color:var(--sopa-azul); }
+#asSopa .as-sopa-grid button:focus-visible { position:relative; z-index:1; outline:2px solid #b75b16; outline-offset:0; }
+#asSopa #asSopaLimpar { display:block; margin:5px auto 0; }
+#asSopa .as-sopa-rodape { margin-top:12px; background:var(--sopa-azul); color:white; border-radius:11px; padding:9px; text-align:center; font-weight:700; font-size:.88rem; }
+
+/* Acessibilidade: alto contraste e layout de tela pequena. */
+html.contrast #asSopa { --sopa-fundo:#111; --sopa-borda:#eee; --sopa-texto:white; --sopa-cinza:#eee; --sopa-azul:#244c82; --sopa-verde:#1b7340; }
+html.contrast #asSopa #asSopaDica,html.contrast #asSopa .as-sopa-direita h3,html.contrast #asSopa .as-sopa-texto,html.contrast #asSopa .as-sopa-revelacao h3 {color:white}
+html.contrast #asSopa .as-sopa-descoberta { background:#1b1b1b; }
+html.contrast #asSopa .as-sopa-traducao,html.contrast #asSopa .as-sopa-feedback.good { color:#9cf0b1; }
+html.contrast #asSopa .as-sopa-feedback.bad { color:#ffabab; }
+html.contrast #asSopa .as-sopa-grid button:not(.achou):not(.selecionou) { background:#151515;color:white;border-color:#ddd; }
+html.contrast #asSopa .as-sopa-questoes button[aria-current="step"] { outline-color:white; }
+@container (max-width: 760px) {
+    #asSopa .as-sopa-layout { grid-template-columns:1fr; }
+    #asSopa .as-sopa-topo { grid-template-columns:1fr; }
+    #asSopa .as-sopa-questoes { grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
+    #asSopa .as-sopa-direita { grid-row:2; }
+    #asSopa .as-sopa-grid button { font-size:clamp(.8rem,2.6vw,1.2rem); }
+    #asSopa .as-sopa-revelacao { grid-template-columns:minmax(80px,.65fr) minmax(0,1.35fr); }
+}
+@media(max-width:380px) {
+    #asSopa .as-sopa-revelacao { grid-template-columns:1fr; }
+    #asSopa .as-sopa-figura img { max-width:120px; }
+    #asSopa .as-sopa-navegacao { grid-template-columns:1fr 1fr; }
+    #asSopa .as-sopa-navegacao .as-sopa-primary { grid-column:1/-1; }
+}
